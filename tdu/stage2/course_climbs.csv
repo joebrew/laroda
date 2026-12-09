@@ -1,0 +1,11 @@
+pass,name,road,start_m,end_m,length_m,gain_m,avg_pct,max_grade_pct,start_ele,end_ele
+1,Hurns Road,Hurns Road,3100.0,3760.0,660,32,4.9,7.3,390,422
+1,Menglers Hill,Menglers Hill,4880.0,7260.0,2380,81,3.4,12.2,415,496
+1,Sir Condor Laucke Way,Sir Condor Laucke Way,36600.0,37780.0,1180,39,3.3,8.5,276,315
+2,Hurns Road,Hurns Road,52360.0,53000.0,640,32,5.0,7.3,390,422
+2,Menglers Hill,Menglers Hill,54100.0,56500.0,2400,81,3.4,12.2,415,496
+2,Sir Condor Laucke Way,Sir Condor Laucke Way,85860.0,87020.0,1160,39,3.4,8.5,276,315
+3,Hurns Road,Hurns Road,101580.0,102220.0,640,32,5.0,7.3,390,422
+3,Menglers Hill,Menglers Hill,103340.0,105740.0,2400,81,3.4,12.2,415,496
+3,Sir Condor Laucke Way,Sir Condor Laucke Way,135080.0,136260.0,1180,39,3.3,8.4,276,315
+3,Finish drag,Murray Street,146200.0,147690.7,1491,38,2.6,4.7,321,359

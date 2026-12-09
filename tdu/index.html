@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour Down Under 2027</title>
+<style>
+@font-face { font-family: "Anton"; font-weight: 400; src: url(fonts/Anton-400.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url(fonts/SpaceGrotesk-var.woff2) format("woff2"); }
+:root {
+  --fg: #000; --dim: #5e5e5e; --line: #ececec;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #fff; color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 80px; }
+.display, h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+h1 { font-size: clamp(56px, 10vw, 108px); line-height: .88; margin: 8px 0 0; }
+h2 { font-size: clamp(36px, 6vw, 64px); line-height: .92; margin: 0; }
+h2.finish { margin-bottom: 18px; }
+h3 { font-size: 22px; margin: 28px 0 8px; }
+.kicker { letter-spacing: .22em; text-transform: uppercase; color: var(--dim); font-size: 13px; margin: 18px 0 8px; }
+.run { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--dim); padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.run b { color: var(--fg); font-weight: 700; letter-spacing: .16em; }
+.stripes { display: grid; gap: 5px; margin: 18px 0 8px; }
+.stripes i { display: block; background: var(--fg); }
+.stripes i:nth-child(1) { height: 10px; }
+.stripes i:nth-child(2) { height: 5px; }
+.stripes i:nth-child(3) { height: 2px; }
+.to { letter-spacing: .34em; text-transform: uppercase; color: var(--dim); margin: 8px 0; font-size: 13px; }
+.lede { font-size: 18px; max-width: 68ch; }
+.note, .when, .foot { color: var(--dim); font-size: 14px; max-width: 70ch; }
+.when { margin-top: 0; }
+ul.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; margin: 8px 0 16px; padding: 0; }
+ul.counts li { border-top: 2px solid var(--fg); padding-top: 8px; }
+ul.counts b { display: block; font-family: var(--display); font-size: 28px; font-weight: 400; text-transform: uppercase; line-height: 1; }
+ul.counts span { display: block; color: var(--dim); font-size: 13px; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 28px; }
+th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 8px; border-bottom: 1.5px solid var(--fg); }
+td { padding: 8px; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; }
+a { color: inherit; }
+.stage { padding-top: 18px; margin-top: 36px; }
+video, img, iframe { width: 100%; background: #111; border: 0; }
+img { background: #fff; }
+iframe { height: 640px; }
+.open { margin: 8px 0 0; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.foot { margin-top: 36px; }
+@media (max-width: 720px) {
+  ul.counts { grid-template-columns: 1fr 1fr; }
+  iframe { height: 480px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="run"><span>19–24 January 2027 · Adelaide</span><b>Santos Tour Down Under</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <h1>Tour Down<br>Under</h1>
+  <p class="lede">Six stages, 874.0 km, 13,917 m of climbing. Each stage has a recon film, the elevation beside the sealed width of the road, and a map you can hover for the street photo.</p>
+  <nav class="nav">
+    <a href="#stage-1">Stage 1</a>
+    <a href="#stage-2">Stage 2</a>
+    <a href="#stage-3">Stage 3</a>
+    <a href="#stage-4">Stage 4</a>
+    <a href="#stage-5">Stage 5</a>
+    <a href="#stage-6">Stage 6</a>
+  </nav>
+  <table>
+    <thead><tr><th class="n">Stage</th><th>Date</th><th>Route</th><th class="n">Km</th><th class="n">Climb m</th><th class="n">Km at 6%+</th><th class="n">Corners</th></tr></thead>
+    <tbody><tr><td class="n"><a href="#stage-1">1</a></td><td>19 Jan</td><td>Henley Beach to Gumeracha</td><td class="n">164.9</td><td class="n">2,678</td><td class="n">9.2</td><td class="n">19</td></tr><tr><td class="n"><a href="#stage-2">2</a></td><td>20 Jan</td><td>Angaston to Angaston</td><td class="n">145.6</td><td class="n">1,489</td><td class="n">2.4</td><td class="n">28</td></tr><tr><td class="n"><a href="#stage-3">3</a></td><td>21 Jan</td><td>Lobethal to Campbelltown</td><td class="n">166.2</td><td class="n">3,667</td><td class="n">13.7</td><td class="n">88</td></tr><tr><td class="n"><a href="#stage-4">4</a></td><td>22 Jan</td><td>Glenelg to Victor Harbor</td><td class="n">144.7</td><td class="n">1,965</td><td class="n">7.4</td><td class="n">29</td></tr><tr><td class="n"><a href="#stage-5">5</a></td><td>23 Jan</td><td>Christies Beach to Willunga Hill</td><td class="n">116.4</td><td class="n">1,587</td><td class="n">7.1</td><td class="n">31</td></tr><tr><td class="n"><a href="#stage-6">6</a></td><td>24 Jan</td><td>Norwood to Stirling</td><td class="n">136.2</td><td class="n">2,531</td><td class="n">9.3</td><td class="n">47</td></tr></tbody>
+  </table>
+  
+<section class="stage" id="stage-1">
+  <div class="run"><span>Tuesday 19 January · THINK! Road Safety</span><b>Stage 1</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 1</p>
+  <h2>Henley Beach</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Gumeracha</h2>
+  <ul class="counts">
+    <li><b>164.9 km</b><span>Organiser’s distance</span></li>
+    <li><b>2,678 m</b><span>Climbed</span></li>
+    <li><b>9.2 km</b><span>At 6% or steeper</span></li>
+    <li><b>19</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Seaview Road, Henley Beach · depart 10:40<br>Albert Street, Gumeracha · arrive 14:36</p>
+  <p class="lede">Opening stage from the coast into the Adelaide Hills. The organiser sends the race over Checker Hill three times, which the race has not done in one stage before, and finishes uphill in Gumeracha.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/Ddv43GjTv8A" title="Stage 1 recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="stage1/elevation_width.png" alt="Elevation and sealed road width, stage 1">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="tdu1.html" title="Stage 1 sealed road width"></iframe><p class="open"><a href="tdu1.html">Open the stage 1 map</a></p>
+</section>
+
+<section class="stage" id="stage-2">
+  <div class="run"><span>Wednesday 20 January · Vanguard</span><b>Stage 2</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 2</p>
+  <h2>Angaston</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Angaston</h2>
+  <ul class="counts">
+    <li><b>145.6 km</b><span>Organiser’s distance</span></li>
+    <li><b>1,489 m</b><span>Climbed</span></li>
+    <li><b>2.4 km</b><span>At 6% or steeper</span></li>
+    <li><b>28</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Murray Street, Angaston · depart 10:40<br>Murray Street, Angaston · arrive 14:02</p>
+  <p class="lede">A Barossa circuit. Menglers Hill comes three times, and the finish on Murray Street rises.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/UCYOhtUxQZ8" title="Stage 2 recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="stage2/elevation_width.png" alt="Elevation and sealed road width, stage 2">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="tdu2.html" title="Stage 2 sealed road width"></iframe><p class="open"><a href="tdu2.html">Open the stage 2 map</a></p>
+</section>
+
+<section class="stage" id="stage-3">
+  <div class="run"><span>Thursday 21 January · efex</span><b>Stage 3</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 3</p>
+  <h2>Lobethal</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Campbelltown</h2>
+  <ul class="counts">
+    <li><b>166.2 km</b><span>Organiser’s distance</span></li>
+    <li><b>3,667 m</b><span>Climbed</span></li>
+    <li><b>13.7 km</b><span>At 6% or steeper</span></li>
+    <li><b>88</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Main Street, Lobethal · depart 10:40<br>Maryvale Road, Athelstone · arrive 14:41</p>
+  <p class="lede">The long climbing day. Mount Lofty twice, then Corkscrew Road twice in the last 25 km, before a fast run down to Athelstone.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/60K8xVmetbg" title="Stage 3 recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="stage3/elevation_width.png" alt="Elevation and sealed road width, stage 3">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="tdu3.html" title="Stage 3 sealed road width"></iframe><p class="open"><a href="tdu3.html">Open the stage 3 map</a></p>
+</section>
+
+<section class="stage" id="stage-4">
+  <div class="run"><span>Friday 22 January · Ziptrak</span><b>Stage 4</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 4</p>
+  <h2>Glenelg</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Victor Harbor</h2>
+  <ul class="counts">
+    <li><b>144.7 km</b><span>Organiser’s distance</span></li>
+    <li><b>1,965 m</b><span>Climbed</span></li>
+    <li><b>7.4 km</b><span>At 6% or steeper</span></li>
+    <li><b>29</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Colley Terrace, Glenelg · depart 10:40<br>Esplanade, Victor Harbor · arrive 14:14</p>
+  <p class="lede">South over Cherry Gardens and the Fleurieu, with Nettle Hill late and a new final kilometre along the Esplanade.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/IGfu6hHpE_U" title="Stage 4 recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="stage4/elevation_width.png" alt="Elevation and sealed road width, stage 4">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="tdu4.html" title="Stage 4 sealed road width"></iframe><p class="open"><a href="tdu4.html">Open the stage 4 map</a></p>
+</section>
+
+<section class="stage" id="stage-5">
+  <div class="run"><span>Saturday 23 January · Willunga Hill</span><b>Stage 5</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 5</p>
+  <h2>Christies Beach</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Willunga Hill</h2>
+  <ul class="counts">
+    <li><b>116.4 km</b><span>Organiser’s distance</span></li>
+    <li><b>1,587 m</b><span>Climbed</span></li>
+    <li><b>7.1 km</b><span>At 6% or steeper</span></li>
+    <li><b>31</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Esplanade, Christies Beach · depart 10:40<br>Brookman Road, Willunga Hill · arrive 13:32</p>
+  <p class="lede">The summit finish. Coxs Hill, new to the race, then Willunga Hill twice, the second time to the line.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/OIuIzEO9U_Y" title="Stage 5 recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="stage5/elevation_width.png" alt="Elevation and sealed road width, stage 5">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="tdu5.html" title="Stage 5 sealed road width"></iframe><p class="open"><a href="tdu5.html">Open the stage 5 map</a></p>
+</section>
+
+<section class="stage" id="stage-6">
+  <div class="run"><span>Sunday 24 January · Stirling</span><b>Stage 6</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 6</p>
+  <h2>Norwood</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Stirling</h2>
+  <ul class="counts">
+    <li><b>136.2 km</b><span>Organiser’s distance</span></li>
+    <li><b>2,531 m</b><span>Climbed</span></li>
+    <li><b>9.3 km</b><span>At 6% or steeper</span></li>
+    <li><b>47</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">The Parade, Norwood · depart 10:40<br>Mount Barker Road, Stirling · arrive 14:00</p>
+  <p class="lede">Final day from Norwood into the hills: Ashton, Checker Hill, then one finishing lap through Stirling.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/ggxxh8C1sKw" title="Stage 6 recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="stage6/elevation_width.png" alt="Elevation and sealed road width, stage 6">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="tdu6.html" title="Stage 6 sealed road width"></iframe><p class="open"><a href="tdu6.html">Open the stage 6 map</a></p>
+</section>
+
+  <p class="foot">Sealed width is the full carriageway, lanes and sealed shoulders, measured from Street View. One value is kept for each stretch of the same road. A stretch changes when the road turns or the seal changes. Where the photo did not show both edges, the mapped carriageway is used. Wind on the film is the wind when that stage was drawn, not a forecast for January. Distances in the table are the organiser’s. Climbing is the rise on the published track.</p>
+</main>
+</body>
+</html>
