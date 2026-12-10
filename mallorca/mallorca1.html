@@ -111,6 +111,9 @@ L.circleMarker([39.48658, 2.87812], {
 }).bindTooltip('Start', {direction: 'left'}).addTo(map);
 L.circleMarker([39.48907, 2.88208], {radius: 7, color: '#fff', weight: 2, fillColor: '#d23b3b', fillOpacity: 1}).bindTooltip('Finish', {direction: 'right'}).addTo(map);
 map.fitBounds(L.latLngBounds(layers.flatMap(l => l.getLatLngs())), {paddingTopLeft: [24, 24], paddingBottomRight: [24, 144]});
+const hoverHalo = L.circleMarker([0, 0], {
+  radius: 17, color: '#111', weight: 2, fillColor: '#ffe08a', fillOpacity: 0.35, interactive: false
+});
 const hoverDot = L.circleMarker([0, 0], {
   radius: 7, color: '#111', weight: 2.5, fillColor: '#ffe08a', fillOpacity: 1, interactive: false
 });
@@ -127,6 +130,22 @@ const eMin = rawMin > 30 ? Math.floor((rawMin - 15) / 50) * 50 : 0;
 const eStep = rawMax > 600 ? 200 : rawMax > 260 ? 100 : 50;
 const eMax = Math.max(eMin + eStep, Math.ceil((rawMax + 15) / eStep) * eStep);
 const PAD = {l: 40, r: 10, t: 6, b: 18};
+const kmLookup = [];
+data.points.forEach((pt, idx) => {
+  const kms = pt.kms && pt.kms.length ? pt.kms : [pt.km];
+  kms.forEach(k => kmLookup.push({km: k, idx}));
+});
+kmLookup.sort((a, b) => a.km - b.km);
+function nearestIdxForKm(km) {
+  if (!kmLookup.length) return -1;
+  let lo = 0, hi = kmLookup.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (kmLookup[mid].km < km) lo = mid + 1; else hi = mid;
+  }
+  if (lo > 0 && Math.abs(kmLookup[lo - 1].km - km) < Math.abs(kmLookup[lo].km - km)) lo--;
+  return kmLookup[lo].idx;
+}
 let activeKms = null;
 function eleAtKm(km) {
   let lo = 0, hi = prof.length - 1;
@@ -228,19 +247,30 @@ function drawProfile(kms) {
 window.addEventListener('resize', () => drawProfile(activeKms));
 requestAnimationFrame(() => drawProfile(null));
 let shown = -1;
+function setMapHighlight(lat, lon) {
+  hoverHalo.setLatLng([lat, lon]);
+  hoverDot.setLatLng([lat, lon]);
+  if (!map.hasLayer(hoverHalo)) hoverHalo.addTo(map);
+  if (!map.hasLayer(hoverDot)) hoverDot.addTo(map);
+  hoverHalo.bringToFront();
+  hoverDot.bringToFront();
+}
 function hideShot() {
   shown = -1;
   activeKms = null;
   shot.classList.remove('on');
   shotImg.removeAttribute('src');
+  if (map.hasLayer(hoverHalo)) map.removeLayer(hoverHalo);
   if (map.hasLayer(hoverDot)) map.removeLayer(hoverDot);
   elevReadout.textContent = 'Hover route or profile to inspect';
   drawProfile(null);
 }
-function showPoint(pt) {
-  hoverDot.setLatLng([pt.lat, pt.lon]);
-  if (!map.hasLayer(hoverDot)) hoverDot.addTo(map);
-  const kms = pt.kms && pt.kms.length ? pt.kms : [pt.km];
+function showPoint(pt, exactKm) {
+  setMapHighlight(pt.lat, pt.lon);
+  let kms = pt.kms && pt.kms.length ? pt.kms : [pt.km];
+  if (typeof exactKm === 'number') {
+    kms = [exactKm].concat(kms.filter(k => Math.abs(k - exactKm) > 0.5));
+  }
   activeKms = kms;
   const kmText = kms.length > 1
     ? 'km ' + kms.map(k => k.toFixed(1)).join(' / ')
@@ -249,12 +279,10 @@ function showPoint(pt) {
   elevReadout.textContent = (pt.road ? pt.road + ' · ' : '') + kmText + ' · ' + ele + ' m · ' + pt.width.toFixed(1) + ' m wide';
   drawProfile(kms);
 }
-function placeShot(e, idx) {
+function placeShotAt(x, y, idx) {
   const w = shot.offsetWidth;
   const h = shot.offsetHeight;
-  const x = e.originalEvent.clientX;
-  const y = e.originalEvent.clientY;
-  const gap = 16;
+  const gap = 22;
   const spots = [
     [x + gap, y - h / 2, 0],
     [x - w - gap, y - h / 2, 0],
@@ -265,11 +293,11 @@ function placeShot(e, idx) {
   const hi = Math.min(data.points.length - 1, idx + 30);
   let best = null;
   let bestScore = Infinity;
-  const maxTop = Math.max(8, window.innerHeight - h - 140);
+  const maxTop = Math.max(8, window.innerHeight - h - 144);
   for (const [rawLeft, rawTop, penalty] of spots) {
     const left = Math.max(8, Math.min(rawLeft, window.innerWidth - w - 8));
     const top = Math.max(8, Math.min(rawTop, maxTop));
-    const covers = x >= left - 2 && x <= left + w + 2 && y >= top - 2 && y <= top + h + 2;
+    const covers = x >= left - 4 && x <= left + w + 4 && y >= top - 4 && y <= top + h + 4;
     let hits = 0;
     for (let i = lo; i <= hi; i++) {
       const q = map.latLngToContainerPoint([data.points[i].lat, data.points[i].lon]);
@@ -283,6 +311,19 @@ function placeShot(e, idx) {
   }
   shot.style.left = best.left + 'px';
   shot.style.top = best.top + 'px';
+}
+function showCardFor(idx, exactKm) {
+  const pt = data.points[idx];
+  if (idx !== shown) {
+    shown = idx;
+    shotImg.src = pt.photo;
+    const kmShow = typeof exactKm === 'number' ? exactKm : pt.km;
+    let cap = (pt.road || "Trofeo Llucmajor") + ' · ' + kmShow.toFixed(2) + ' km · ' + pt.width.toFixed(1) + ' m wide';
+    if (pt.asphalt) cap += ' · asphalt ' + Number(pt.asphalt).toFixed(1) + '/10';
+    shotCap.textContent = cap;
+    shot.classList.add('on');
+  }
+  showPoint(pt, exactKm);
 }
 map.on('mousemove', function (e) {
   const mpp = 156543.03392 * Math.cos(e.latlng.lat * Math.PI / 180) / Math.pow(2, map.getZoom());
@@ -299,17 +340,8 @@ map.on('mousemove', function (e) {
     if (d < bestD) { bestD = d; best = i; }
   }
   if (best < 0) { hideShot(); return; }
-  if (best !== shown) {
-    shown = best;
-    const pt = data.points[best];
-    shotImg.src = pt.photo;
-    let cap = (pt.road || "Trofeo Llucmajor") + ' · ' + pt.km.toFixed(2) + ' km · ' + pt.width.toFixed(1) + ' m wide';
-    if (pt.asphalt) cap += ' · asphalt ' + Number(pt.asphalt).toFixed(1) + '/10';
-    shotCap.textContent = cap;
-    shot.classList.add('on');
-    showPoint(pt);
-  }
-  placeShot(e, best);
+  showCardFor(best);
+  placeShotAt(e.originalEvent.clientX, e.originalEvent.clientY, best);
 });
 map.on('mouseout', hideShot);
 elevCanvas.addEventListener('mousemove', function (ev) {
@@ -317,19 +349,12 @@ elevCanvas.addEventListener('mousemove', function (ev) {
   const pw = rect.width - PAD.l - PAD.r;
   const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left - PAD.l) / pw));
   const km = frac * totalKm;
-  // Find closest profile sample for map marker
-  let lo = 0, hi = prof.length - 1;
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1;
-    if (prof[mid][0] < km) lo = mid + 1; else hi = mid;
-  }
-  const p = prof[lo];
-  hoverDot.setLatLng([p[3], p[4]]);
-  if (!map.hasLayer(hoverDot)) hoverDot.addTo(map);
-  activeKms = [km];
-  const ele = Math.round(eleAtKm(km));
-  elevReadout.textContent = 'km ' + km.toFixed(1) + ' (' + Math.max(0, totalKm - km).toFixed(1) + ' km to go) · ' + ele + ' m';
-  drawProfile([km]);
+  const idx = nearestIdxForKm(km);
+  if (idx < 0) return;
+  showCardFor(idx, km);
+  const pt = data.points[idx];
+  const q = map.latLngToContainerPoint([pt.lat, pt.lon]);
+  placeShotAt(q.x, q.y, idx);
 });
 elevCanvas.addEventListener('mouseleave', hideShot);
 </script>
