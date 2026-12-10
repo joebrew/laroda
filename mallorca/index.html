@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge Ciclista Mallorca 2027</title>
+<style>
+@font-face { font-family: "Anton"; font-weight: 400; src: url(fonts/Anton-400.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url(fonts/SpaceGrotesk-var.woff2) format("woff2"); }
+:root {
+  --fg: #000; --dim: #5e5e5e; --line: #ececec;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #fff; color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 80px; }
+.display, h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+h1 { font-size: clamp(56px, 10vw, 108px); line-height: .88; margin: 8px 0 0; }
+h2 { font-size: clamp(36px, 6vw, 64px); line-height: .92; margin: 0; }
+h2.finish { margin-bottom: 18px; }
+h3 { font-size: 22px; margin: 28px 0 8px; }
+.kicker { letter-spacing: .22em; text-transform: uppercase; color: var(--dim); font-size: 13px; margin: 18px 0 8px; }
+.run { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--dim); padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.run b { color: var(--fg); font-weight: 700; letter-spacing: .16em; }
+.stripes { display: grid; gap: 5px; margin: 18px 0 8px; }
+.stripes i { display: block; background: var(--fg); }
+.stripes i:nth-child(1) { height: 10px; }
+.stripes i:nth-child(2) { height: 5px; }
+.stripes i:nth-child(3) { height: 2px; }
+.to { letter-spacing: .34em; text-transform: uppercase; color: var(--dim); margin: 8px 0; font-size: 13px; }
+.lede { font-size: 18px; max-width: 68ch; }
+.note, .when, .foot { color: var(--dim); font-size: 14px; max-width: 70ch; }
+.when { margin-top: 0; }
+ul.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; margin: 8px 0 16px; padding: 0; }
+ul.counts li { border-top: 2px solid var(--fg); padding-top: 8px; }
+ul.counts b { display: block; font-family: var(--display); font-size: 28px; font-weight: 400; text-transform: uppercase; line-height: 1; }
+ul.counts span { display: block; color: var(--dim); font-size: 13px; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 28px; }
+th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 8px; border-bottom: 1.5px solid var(--fg); }
+td { padding: 8px; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; }
+a { color: inherit; }
+.stage { padding-top: 18px; margin-top: 36px; }
+video, img, iframe { width: 100%; background: #111; border: 0; }
+img { background: #fff; }
+iframe { height: 640px; }
+.open { margin: 8px 0 0; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.foot { margin-top: 36px; }
+@media (max-width: 720px) {
+  ul.counts { grid-template-columns: 1fr 1fr; }
+  iframe { height: 480px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="run"><span>27–31 January 2027 · Mallorca</span><b>XXXVI Challenge Ciclista Mallorca</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <h1>Challenge Ciclista<br>Mallorca</h1>
+  <p class="lede">Five one-day races, 834.5 km, 8,997 m of climbing. Each race has a recon film, the elevation beside the sealed width of the road, and a map you can hover for the street photo.</p>
+  <nav class="nav">
+    <a href="#race-1">Llucmajor</a>
+    <a href="#race-2">Ses Salines</a>
+    <a href="#race-3">Serra de Tramuntana</a>
+    <a href="#race-4">Pollença – Andratx</a>
+    <a href="#race-5">Palma</a>
+  </nav>
+  <table>
+    <thead><tr><th class="n">Race</th><th>Date</th><th>Trophy</th><th class="n">Km</th><th class="n">Climb m</th><th class="n">Km at 6%+</th><th class="n">Corners</th></tr></thead>
+    <tbody><tr><td class="n"><a href="#race-1">1</a></td><td>27 Jan</td><td><a href="#race-1">Trofeo Llucmajor</a></td><td class="n">167.7</td><td class="n">1,243</td><td class="n">3.4</td><td class="n">42</td></tr><tr><td class="n"><a href="#race-2">2</a></td><td>28 Jan</td><td><a href="#race-2">Trofeo Ses Salines – Colònia de Sant Jordi</a></td><td class="n">165.2</td><td class="n">1,115</td><td class="n">0.4</td><td class="n">25</td></tr><tr><td class="n"><a href="#race-3">3</a></td><td>29 Jan</td><td><a href="#race-3">Trofeo Serra de Tramuntana</a></td><td class="n">158.6</td><td class="n">2,572</td><td class="n">16.3</td><td class="n">167</td></tr><tr><td class="n"><a href="#race-4">4</a></td><td>30 Jan</td><td><a href="#race-4">Trofeo Pollença – Port d’Andratx</a></td><td class="n">160.7</td><td class="n">2,861</td><td class="n">19.1</td><td class="n">155</td></tr><tr><td class="n"><a href="#race-5">5</a></td><td>31 Jan</td><td><a href="#race-5">Trofeo Palma</a></td><td class="n">182.3</td><td class="n">1,206</td><td class="n">1.9</td><td class="n">34</td></tr></tbody>
+  </table>
+  
+<section class="stage" id="race-1">
+  <div class="run"><span>Wednesday 27 January · Trofeo Llucmajor</span><b>Trophy 1</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Trophy 1</p>
+  <h2>Llucmajor</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Llucmajor</h2>
+  <ul class="counts">
+    <li><b>167.7 km</b><span>Organiser’s distance</span></li>
+    <li><b>1,243 m</b><span>Climbed</span></li>
+    <li><b>3.4 km</b><span>At 6% or steeper</span></li>
+    <li><b>42</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Plaça d’Espanya, Llucmajor · depart 12:40<br>Ronda de Ponent, Llucmajor · arrive 16:28–16:39</p>
+  <p class="lede">Opening trophy on a double circuit out of Llucmajor across the southern plain and the Puig de Gràcia. Four categorised climbs, with the second pass over Puig de Gràcia cresting 7 km from the line.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/b0tXDcP6wSQ" title="Trofeo Llucmajor recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="race1/elevation_width.png" alt="Elevation and sealed road width, Trofeo Llucmajor">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="mallorca1.html" title="Trofeo Llucmajor sealed road width"></iframe><p class="open"><a href="mallorca1.html">Open the Llucmajor map</a></p>
+</section>
+
+<section class="stage" id="race-2">
+  <div class="run"><span>Thursday 28 January · Trofeo Ses Salines – Colònia de Sant Jordi</span><b>Trophy 2</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Trophy 2</p>
+  <h2>Ses Salines</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Colònia de Sant Jordi</h2>
+  <ul class="counts">
+    <li><b>165.2 km</b><span>Organiser’s distance</span></li>
+    <li><b>1,115 m</b><span>Climbed</span></li>
+    <li><b>0.4 km</b><span>At 6% or steeper</span></li>
+    <li><b>25</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Plaça Major, Ses Salines · depart 12:50<br>Plaça Constitució, Colònia de Sant Jordi · arrive 16:30–16:40</p>
+  <p class="lede">Fast southern roads built for the sprinters. Two passes over the short fourth-category rises of Ca s’Hereu Mas and Ma-4010 early on, then a long flat run-in to the coast at Colònia de Sant Jordi.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/TQmnNUw_Stk" title="Trofeo Ses Salines – Colònia de Sant Jordi recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="race2/elevation_width.png" alt="Elevation and sealed road width, Trofeo Ses Salines – Colònia de Sant Jordi">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="mallorca2.html" title="Trofeo Ses Salines – Colònia de Sant Jordi sealed road width"></iframe><p class="open"><a href="mallorca2.html">Open the Ses Salines map</a></p>
+</section>
+
+<section class="stage" id="race-3">
+  <div class="run"><span>Friday 29 January · Trofeo Serra de Tramuntana</span><b>Trophy 3</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Trophy 3</p>
+  <h2>Lluc</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Selva</h2>
+  <ul class="counts">
+    <li><b>158.6 km</b><span>Organiser’s distance</span></li>
+    <li><b>2,572 m</b><span>Climbed</span></li>
+    <li><b>16.3 km</b><span>At 6% or steeper</span></li>
+    <li><b>167</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Santuari de Lluc · depart 12:45<br>Plaça Major, Selva · arrive 16:31–16:42</p>
+  <p class="lede">First mountain day in the Serra de Tramuntana. Coll de Femenia, Puig Major, Coll de Sóller, and Coll d’Honor come in sequence before an uphill finish into the Plaça Major in Selva.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/2p3FBmpkYvo" title="Trofeo Serra de Tramuntana recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="race3/elevation_width.png" alt="Elevation and sealed road width, Trofeo Serra de Tramuntana">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="mallorca3.html" title="Trofeo Serra de Tramuntana sealed road width"></iframe><p class="open"><a href="mallorca3.html">Open the Serra de Tramuntana map</a></p>
+</section>
+
+<section class="stage" id="race-4">
+  <div class="run"><span>Saturday 30 January · Trofeo Pollença – Port d’Andratx</span><b>Trophy 4</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Trophy 4</p>
+  <h2>Pollença</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Port d’Andratx</h2>
+  <ul class="counts">
+    <li><b>160.7 km</b><span>Organiser’s distance</span></li>
+    <li><b>2,861 m</b><span>Climbed</span></li>
+    <li><b>19.1 km</b><span>At 6% or steeper</span></li>
+    <li><b>155</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Plaça Major, Pollença · depart 11:40<br>Carrer Miró, Port d’Andratx · arrive 15:46–15:58</p>
+  <p class="lede">The hardest day of the Challenge, running the length of the Tramuntana spine. Six categorised climbs — Coll de Femenia, Puig Major, Coll den Bleda, Coll de sa Pedrissa, and Coll de sa Gramola — before the steep finish ramp in Port d’Andratx.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/CT2jQXVTjGo" title="Trofeo Pollença – Port d’Andratx recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="race4/elevation_width.png" alt="Elevation and sealed road width, Trofeo Pollença – Port d’Andratx">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="mallorca4.html" title="Trofeo Pollença – Port d’Andratx sealed road width"></iframe><p class="open"><a href="mallorca4.html">Open the Pollença – Andratx map</a></p>
+</section>
+
+<section class="stage" id="race-5">
+  <div class="run"><span>Sunday 31 January · Trofeo Palma</span><b>Trophy 5</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Trophy 5</p>
+  <h2>Marratxí</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Palma</h2>
+  <ul class="counts">
+    <li><b>182.3 km</b><span>Organiser’s distance</span></li>
+    <li><b>1,206 m</b><span>Climbed</span></li>
+    <li><b>1.9 km</b><span>At 6% or steeper</span></li>
+    <li><b>34</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Mallorca Fashion Outlet, Marratxí · depart 10:25<br>Passeig Marítim (Frente Catedral), Palma · arrive 14:33–14:44</p>
+  <p class="lede">Closing race across the island’s central plain with a single fourth-category climb at Cor de Mallorca, finishing on the wide seafront of Passeig Marítim in front of Palma Cathedral.</p>
+  <h3>Recon film</h3>
+  <iframe src="https://www.youtube.com/embed/-2Le1L-NrJ8" title="Trofeo Palma recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Kilometres to go run from the finish on the left to the start on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="race5/elevation_width.png" alt="Elevation and sealed road width, Trofeo Palma">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black.</p>
+  <iframe src="mallorca5.html" title="Trofeo Palma sealed road width"></iframe><p class="open"><a href="mallorca5.html">Open the Palma map</a></p>
+</section>
+
+  <p class="foot">Sealed width is the full carriageway, lanes and sealed shoulders, measured from Street View. One value is kept for each stretch of the same road. A stretch changes when the road turns or the seal changes. Where the photo did not show both edges, the mapped carriageway is used. Wind on the film is the wind when that race was drawn, not a forecast for January. Distances and climbing in the table are from the organiser’s published tracks.</p>
+</main>
+</body>
+</html>
