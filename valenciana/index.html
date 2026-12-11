@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clàssica Comunitat Valenciana 1969 – GP València</title>
+<style>
+@font-face { font-family: "Anton"; font-weight: 400; src: url(fonts/Anton-400.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url(fonts/SpaceGrotesk-var.woff2) format("woff2"); }
+:root {
+  --fg: #000; --dim: #5e5e5e; --line: #ececec;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #fff; color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.45;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 96px; }
+.run { display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.stripes { display: flex; gap: 4px; margin: 14px 0 24px; }
+.stripes i { display: block; height: 4px; width: 42px; background: #1f8a4c; }
+.stripes i:nth-child(2) { background: #e08a1e; }
+.stripes i:nth-child(3) { background: #d23b3b; }
+.kicker { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
+h1 { font-family: var(--display); font-size: clamp(44px, 7vw, 84px); line-height: 0.96; letter-spacing: 0.01em; text-transform: uppercase; margin: 0; }
+.sub { font-size: 22px; color: var(--dim); margin: 10px 0 24px; }
+.counts { list-style: none; padding: 18px 0; margin: 0 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.counts b { display: block; font-family: var(--display); font-size: 32px; font-weight: 400; line-height: 1.05; }
+.counts span { font-size: 13px; color: var(--dim); }
+.when { font-size: 15px; color: var(--dim); margin: 0 0 14px; }
+.lede { font-size: 18px; max-width: 780px; margin: 0 0 36px; }
+h2 { font-family: var(--display); font-size: 30px; letter-spacing: 0.02em; text-transform: uppercase; margin: 44px 0 10px; }
+.note { font-size: 14px; color: var(--dim); margin: 0 0 14px; }
+iframe { width: 100%; border: 1px solid var(--line); display: block; }
+iframe[src*="youtube"] { aspect-ratio: 16 / 9; border: 0; background: #000; }
+iframe[src$=".html"] { height: 760px; }
+img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+.open { font-size: 14px; margin: 8px 0 0; }
+.open a { color: #000; }
+.wait { padding: 28px; background: #f6f6f6; color: var(--dim); font-size: 15px; }
+@media (max-width: 700px) {
+  .counts { grid-template-columns: repeat(2, 1fr); }
+  iframe[src$=".html"] { height: 600px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="run"><span>Sunday 25 January 2026 · UCI 1.1 · Alicante & València, Spain</span><b>laroda.bike</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Course recon</p>
+  <h1>Clàssica Comunitat Valenciana 1969 – GP València</h1>
+  <p class="sub">La Nucía to València</p>
+  <ul class="counts">
+    <li><b>202.8 km</b><span>Course distance</span></li>
+    <li><b>2,545 m</b><span>Climbed</span></li>
+    <li><b>10.0 km</b><span>At 6% or steeper</span></li>
+    <li><b>69</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Start: Ciutat Esportiva Camilo Cano, La Nucía<br>Finish: Avenida de Francia, València</p>
+  <p class="lede">Two hundred kilometres from La Nucía over Coll de Rates and the steep Alto de Beniarrés through the Marina Alta mountains before dropping to the coastal flats past Albufera and Pinedo into a fast finish on Avenida de Francia.</p>
+
+  <h2>Recon film</h2>
+  <p class="note">Half-speed Street View recon with live sealed road width anchored to the road edges, elevation profile, gradients, and wind.</p>
+  <p class="wait">The recon film is encoding and uploading now.</p>
+
+  <h2>Elevation and sealed road width</h2>
+  <p class="note">Elevation profile coloured by sealed road width. Kilometres to go run from start on the left to finish on the right. Green is 9 m and over, orange is 6 m to 9 m, red is under 6 m.</p>
+  <img src="elevation_width.png" alt="Elevation and sealed road width, Clàssica Comunitat Valenciana 1969 – GP València">
+
+  <h2>Interactive course map</h2>
+  <p class="note">Colour is sealed road width. Hover the route or the elevation profile at the bottom to inspect street photos and road width along the course.</p>
+  <iframe src="valenciana.html" title="Clàssica Comunitat Valenciana 1969 – GP València interactive map"></iframe>
+  <p class="open"><a href="valenciana.html">Open the full-screen map</a></p>
+</main>
+</body>
+</html>
