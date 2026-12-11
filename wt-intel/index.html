@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WorldTour Competitive Intelligence Suite · laroda.bike</title>
+<meta name="description" content="Three production cycling analytics engines for WorldTour recruitment, high-kJ durability profiling, and breakaway/media commercial ROI.">
+<style>
+
+@font-face { font-family: 'Anton'; font-weight: 400; font-display: swap; src: url('../assets/fonts/anton-400.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; font-display: swap; src: url('../tdu/fonts/SpaceGrotesk-var.woff2') format('woff2'); }
+:root {
+  --bg: #ffffff; --fg: #000000; --dim: #5e5e5e; --faint: #dcdcdc; --grid: #ececec; --hover: #f5f5f5;
+  --accent: #17602f; --accent-bg: #dff1e5;
+  --blue: #1d3a6e; --blue-bg: #e4ecf8;
+  --orange: #c94d1a; --orange-bg: #fce9df;
+  --red: #962a23; --red-bg: #f8dedb;
+  --neutral-bg: #eeeeee; --neutral-fg: #3d3d3d;
+  --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --body: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--fg); color: var(--bg); }
+a { color: var(--fg); text-underline-offset: 4px; }
+.topbar { border-bottom: 1px solid var(--fg); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; background: var(--bg); position: sticky; top: 0; z-index: 40; }
+.topbar .in, .wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+.topbar .in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding-block: 9px; }
+.topbar .brand { font-weight: 700; text-decoration: none; background: var(--fg); color: var(--bg); padding: 2px 9px; letter-spacing: .16em; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.topbar nav a { text-decoration: none; font-weight: 600; color: var(--dim); padding-bottom: 2px; border-bottom: 2px solid transparent; }
+.topbar nav a:hover, .topbar nav a.active { color: var(--fg); border-bottom-color: var(--fg); }
+
+.wrap { padding-block: 36px 72px; }
+.display { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .93; margin: 0; text-wrap: balance; }
+.kicker { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+h1.hero { font-size: clamp(48px, 9vw, 112px); margin-top: 10px; }
+.stripes { display: grid; gap: 5px; margin-top: 16px; }
+.stripes i { display: block; background: var(--fg); }
+.stripes i:nth-child(1) { height: 12px; } .stripes i:nth-child(2) { height: 6px; } .stripes i:nth-child(3) { height: 2.5px; }
+
+.takeaways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--fg); border-left: 2px solid var(--fg); margin-top: 28px; }
+.takeaways > div { border-right: 2px solid var(--fg); border-bottom: 2px solid var(--fg); padding: 18px 20px; display: grid; gap: 6px; align-content: start; }
+.takeaways .tag { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--dim); }
+.takeaways .big { font-family: var(--display); font-size: 26px; line-height: 1.02; text-transform: uppercase; }
+.takeaways p { margin: 0; font-size: 13.5px; color: #222; }
+@media (max-width: 820px) { .takeaways { grid-template-columns: 1fr; } }
+
+.kpis { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 0 36px; }
+.kpis li { display: flex; gap: 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed var(--fg); min-width: 190px; }
+.kpis span:first-child { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.kpis span:last-child { font-weight: 700; margin-left: auto; font-variant-numeric: tabular-nums; font-size: 15px; }
+
+section.sec { padding-top: 56px; display: grid; gap: 22px; min-width: 0; }
+.opener { display: grid; grid-template-columns: auto 1fr; gap: 0 18px; align-items: end; }
+.opener .no { font-family: var(--display); font-size: clamp(52px, 8vw, 88px); line-height: .82; color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+.opener h2 { font-size: clamp(30px, 5vw, 52px); padding-bottom: 3px; }
+.opener .stripes { grid-column: 1 / -1; margin-top: 12px; }
+.note { color: var(--dim); font-size: 13.5px; max-width: 78ch; margin: 0; }
+
+/* Controls & Tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border: 2px solid var(--fg); margin-top: 28px; width: fit-content; max-width: 100%; }
+.tabs button { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; border: 0; background: var(--bg); color: var(--fg); padding: 11px 18px; cursor: pointer; }
+.tabs button + button { border-left: 2px solid var(--fg); }
+.tabs button.active { background: var(--fg); color: var(--bg); }
+.tab-panel { display: none; }
+.tab-panel.active { display: grid; gap: 24px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--fg); }
+.seg button { font: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border: 0; background: var(--bg); color: var(--fg); padding: 7px 11px; cursor: pointer; }
+.seg button + button { border-left: 2px solid var(--fg); }
+.seg button.active { background: var(--fg); color: var(--bg); }
+input[type="text"], input[type="search"], select {
+  font: inherit; font-size: 13.5px; padding: 7px 10px; border: 2px solid var(--fg);
+  background: var(--bg); color: var(--fg);
+}
+input[type="range"] { accent-color: var(--fg); cursor: pointer; }
+.count-lbl { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-left: auto; }
+
+/* Chart box */
+.cbox { border: 2px solid var(--fg); padding: 16px 14px 12px; background: var(--bg); position: relative; overflow-x: auto; }
+.cbox svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; padding-top: 10px; color: var(--dim); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 100; display: none;
+  background: var(--fg); color: var(--bg); padding: 10px 13px; font-size: 12.5px;
+  line-height: 1.4; max-width: 300px; box-shadow: 0 8px 24px rgba(0,0,0,.22);
+}
+.tooltip b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+
+/* Tables */
+.tbox { overflow-x: auto; border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; padding: 10px 9px; border-bottom: 2px solid var(--fg); white-space: nowrap; background: var(--bg); cursor: pointer; user-select: none; }
+th:hover { background: var(--hover); }
+th.sort-asc::after { content: ' ▲'; font-size: 9px; }
+th.sort-desc::after { content: ' ▼'; font-size: 9px; }
+td { padding: 8px 9px; border-bottom: 1px solid var(--faint); vertical-align: middle; }
+td.n, th.n { text-align: right; }
+tbody tr { cursor: pointer; transition: background .1s; }
+tbody tr:hover { background: var(--hover); }
+.rname { font-weight: 700; display: block; }
+.rsub { font-size: 11.5px; color: var(--dim); display: block; }
+
+/* Semantic pills */
+.pill { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.pill-green { background: var(--accent-bg); color: var(--accent); }
+.pill-blue { background: var(--blue-bg); color: var(--blue); }
+.pill-orange { background: var(--orange-bg); color: var(--orange); }
+.pill-red { background: var(--red-bg); color: var(--red); }
+.pill-gray { background: var(--neutral-bg); color: var(--neutral-fg); }
+.num-pos { color: var(--accent); font-weight: 700; }
+.num-neg { color: var(--red); font-weight: 700; }
+
+/* Modal */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 90; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-bg.open { display: flex; }
+.modal { background: var(--bg); border: 2px solid var(--fg); max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px 28px; position: relative; }
+.modal-close { position: absolute; top: 16px; right: 18px; border: 2px solid var(--fg); background: var(--bg); color: var(--fg); font: 700 14px/1 var(--body); padding: 6px 11px; cursor: pointer; text-transform: uppercase; }
+.modal-close:hover { background: var(--fg); color: var(--bg); }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px; }
+@media (max-width: 740px) { .modal-grid { grid-template-columns: 1fr; } }
+
+/* Collapsible Methodology Drawer */
+details.method { margin-top: 56px; border: 2px solid var(--fg); }
+details.method summary { padding: 16px 20px; font-family: var(--display); font-size: 24px; letter-spacing: .03em; text-transform: uppercase; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.method summary::after { content: '+ EXPAND'; font-family: var(--body); font-size: 11px; letter-spacing: .2em; font-weight: 700; }
+details.method[open] summary { border-bottom: 2px solid var(--fg); background: var(--fg); color: var(--bg); }
+details.method[open] summary::after { content: '− CLOSE'; }
+details.method .mbody { padding: 22px 24px; display: grid; gap: 14px; font-size: 13.5px; }
+details.method code { background: #f2f2f2; padding: 2px 6px; font-size: 12.5px; }
+details.method h4 { margin: 8px 0 2px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+
+footer.sitefoot { margin-top: 64px; border-top: 2px solid var(--fg); padding-block: 20px; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+.hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--fg); border-left: 2px solid var(--fg); margin-top: 28px; }
+.hub-card { position: relative; border-right: 2px solid var(--fg); border-bottom: 2px solid var(--fg); padding: 26px 22px 28px; display: flex; flex-direction: column; gap: 12px; transition: background .18s, color .18s; text-decoration: none; }
+.hub-card:hover { background: var(--fg); color: var(--bg); }
+.hub-card:hover .dim, .hub-card:hover .kicker { color: #d0d0d0; }
+.hub-card:hover .num { -webkit-text-stroke-color: var(--bg); }
+.hub-card .num { position: absolute; top: 14px; right: 18px; font-family: var(--display); font-size: 56px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+.hub-card h2 { font-family: var(--display); font-size: 34px; line-height: .96; text-transform: uppercase; margin: 0; padding-right: 54px; }
+.hub-card .cta-link { margin-top: auto; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; border-bottom: 2px solid currentColor; width: fit-content; padding-bottom: 2px; }
+@media (max-width: 860px) { .hub-grid { grid-template-columns: 1fr; } }
+.pdf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 12px; }
+.pdf-card { border: 2px solid var(--fg); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.pdf-card h3 { font-family: var(--display); font-size: 26px; line-height: 1; text-transform: uppercase; margin: 0; }
+.pdf-btn { display: inline-block; margin-top: auto; text-decoration: none; border: 2px solid var(--fg); background: var(--fg); color: var(--bg); padding: 9px 14px; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; text-align: center; }
+.pdf-btn:hover { background: var(--bg); color: var(--fg); }
+@media (max-width: 860px) { .pdf-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a href="../wt-intel/" class="brand">LARODA.BIKE · WT INTEL</a>
+  <nav><a href="../wt-intel/" class="active">Executive Hub</a><a href="../u23-outliers/" class="">01 · U23 Outliers</a><a href="../kj-durability/" class="">02 · kJ Durability</a><a href="../media-alpha/" class="">03 · Media & Breakaway</a></nav>
+</div></div>
+<main class="wrap">
+  <div class="kicker">La Roda · WorldTour Competitive Intelligence Suite · 2019–2026 Verified Data</div>
+  <h1 class="display hero">WorldTour<br>Intelligence Hub</h1>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <p class="note" style="font-size:17px;color:#111;margin-top:20px;max-width:68ch">Three end-to-end cycling analytics pipelines built on official UCI race results, 100m-resampled GPX mechanical work integration, Open-Meteo archive weather, and verified cross-language media signals. Zero Strava API dependency. Zero fabricated metrics.</p>
+
+  <ul class="kpis">
+    <li><span>U19/U23 Results Ingested</span><span>616,589</span></li>
+    <li><span>WT GPX Stages Modeled</span><span>845</span></li>
+    <li><span>Riders Media-Profiled</span><span>1020</span></li>
+    <li><span>Oct 2023 U23 AUC</span><span>0.924</span></li>
+    <li><span>2025–26 GT Break Brier</span><span>0.169</span></li>
+  </ul>
+
+  <div class="hub-grid">
+    <a class="hub-card" href="../u23-outliers/">
+      <span class="num">01</span>
+      <span class="kicker">Recruitment · U19 &amp; U23</span>
+      <h2>U23 Hidden Outlier Engine</h2>
+      <p class="dim" style="margin:0;font-size:13.5px">Cross-peloton Glicko-2, relative-age spline residuals, summit climb eW/kg, and walk-forward Quantile LightGBM surfacing <b>7157 unsigned 2027/28 targets</b>.</p>
+      <p style="margin:0;font-size:12.5px"><b>Top Unsigned:</b> Vic DE SMET, Benjamin NOVAL SUAREZ, Seff VAN KERCKHOVE</p>
+      <span class="cta-link">Open Scouting App &rarr;</span>
+    </a>
+
+    <a class="hub-card" href="../kj-durability/">
+      <span class="num">02</span>
+      <span class="kicker">Physiology · 20–60 kJ/kg</span>
+      <h2>High-kJ Durability Profiler</h2>
+      <p class="dim" style="margin:0;font-size:13.5px">GPX mechanical work integration + 1D DBSCAN domestique filter (100.0% recall) + MixedLM fatigue &amp; heat decay curves for <b>1032 WT riders</b>.</p>
+      <p style="margin:0;font-size:12.5px"><b>5-Hour Leaders:</b> WOODS Michael, HEALY Ben, SEIXAS Paul</p>
+      <span class="cta-link">Open Durability App &rarr;</span>
+    </a>
+
+    <a class="hub-card" href="../media-alpha/">
+      <span class="num">03</span>
+      <span class="kicker">Commercial &amp; Tactics</span>
+      <h2>Media Alpha &amp; Breakaway EV</h2>
+      <p class="dim" style="margin:0;font-size:13.5px">Cross-language Wikipedia, press, YouTube, and verified social reach per UCI point + calibrated Grand Tour Breakaway EV &amp; live GPX stage ambush planner.</p>
+      <p style="margin:0;font-size:12.5px"><b>Sponsor Magnets:</b> DE VRIES Hartthijs, VAN KERCKHOVE Matisse, DE BOD Stefan</p>
+      <span class="cta-link">Open Media &amp; EV App &rarr;</span>
+    </a>
+  </div>
+
+  <section class="sec">
+    <div class="opener">
+      <div class="no">PDF</div>
+      <h2 class="display">Tailored 2-Page Executive Briefs</h2>
+      <div class="stripes"><i></i><i></i><i></i></div>
+    </div>
+    <p class="note">Print-ready A4 briefings compiled directly from the verified DuckDB tables, linking straight into each interactive module.</p>
+    <div class="pdf-grid">
+      <div class="pdf-card">
+        <span class="pill pill-red" style="width:fit-content">Español · UAE Framing</span>
+        <h3>Joxean Fernández Matxin</h3>
+        <p class="note">Unsigned 2027/28 U19/U23 outliers outside rival WT dev teams, Oct 2023 Del Toro / Seixas / Torres proof, high-kJ Grand Tour support benchmarks, and high-conversion breakaway finishers.</p>
+        <a class="pdf-btn" href="briefs/brief-matxin-es.pdf" target="_blank">Download 2-Page PDF (ES)</a>
+      </div>
+
+      <div class="pdf-card">
+        <span class="pill pill-blue" style="width:fit-content">English · Red Bull Framing</span>
+        <h3>John Wakefield</h3>
+        <p class="note">Fresh-vs-Fatigued (kJ/kg) decay curves for the Red Bull–BORA–hansgrohe roster, peloton coaching-opportunity targets (high fresh ceiling + fixable decay), and U19/U23 pipeline cross-benchmarks.</p>
+        <a class="pdf-btn" href="briefs/brief-wakefield-en.pdf" target="_blank">Download 2-Page PDF (EN)</a>
+      </div>
+
+      <div class="pdf-card">
+        <span class="pill pill-orange" style="width:fit-content">English · EF Framing</span>
+        <h3>Jonathan Vaughters</h3>
+        <p class="note">Media Alpha Arbitrage leaderboard (top-quartile press, search &amp; social reach per UCI point), Grand Tour Breakaway EV stage selection, live TV ROI, and bargain non-WT U23 outliers.</p>
+        <a class="pdf-btn" href="briefs/brief-vaughters-en.pdf" target="_blank">Download 2-Page PDF (EN)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sitefoot">
+    <span>laroda.bike · WorldTour Competitive Intelligence Suite</span>
+    <span>Generated 2026-12-11 · DuckDB Source of Truth</span>
+  </footer>
+</main>
+</body>
+</html>

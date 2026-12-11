@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breakaway EV, Broadcast ROI &amp; Rider Media Arbitrage · laroda.bike</title>
+<meta name="description" content="Commercial attention arbitrage, rider breakaway broadcast ROI, and interactive Grand Tour stage ambush planner.">
+<style>
+
+@font-face { font-family: 'Anton'; font-weight: 400; font-display: swap; src: url('../assets/fonts/anton-400.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; font-display: swap; src: url('../tdu/fonts/SpaceGrotesk-var.woff2') format('woff2'); }
+:root {
+  --bg: #ffffff; --fg: #000000; --dim: #5e5e5e; --faint: #dcdcdc; --grid: #ececec; --hover: #f5f5f5;
+  --accent: #17602f; --accent-bg: #dff1e5;
+  --blue: #1d3a6e; --blue-bg: #e4ecf8;
+  --orange: #c94d1a; --orange-bg: #fce9df;
+  --red: #962a23; --red-bg: #f8dedb;
+  --neutral-bg: #eeeeee; --neutral-fg: #3d3d3d;
+  --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --body: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--fg); color: var(--bg); }
+a { color: var(--fg); text-underline-offset: 4px; }
+.topbar { border-bottom: 1px solid var(--fg); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; background: var(--bg); position: sticky; top: 0; z-index: 40; }
+.topbar .in, .wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+.topbar .in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding-block: 9px; }
+.topbar .brand { font-weight: 700; text-decoration: none; background: var(--fg); color: var(--bg); padding: 2px 9px; letter-spacing: .16em; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.topbar nav a { text-decoration: none; font-weight: 600; color: var(--dim); padding-bottom: 2px; border-bottom: 2px solid transparent; }
+.topbar nav a:hover, .topbar nav a.active { color: var(--fg); border-bottom-color: var(--fg); }
+
+.wrap { padding-block: 36px 72px; }
+.display { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .93; margin: 0; text-wrap: balance; }
+.kicker { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+h1.hero { font-size: clamp(48px, 9vw, 112px); margin-top: 10px; }
+.stripes { display: grid; gap: 5px; margin-top: 16px; }
+.stripes i { display: block; background: var(--fg); }
+.stripes i:nth-child(1) { height: 12px; } .stripes i:nth-child(2) { height: 6px; } .stripes i:nth-child(3) { height: 2.5px; }
+
+.takeaways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--fg); border-left: 2px solid var(--fg); margin-top: 28px; }
+.takeaways > div { border-right: 2px solid var(--fg); border-bottom: 2px solid var(--fg); padding: 18px 20px; display: grid; gap: 6px; align-content: start; }
+.takeaways .tag { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--dim); }
+.takeaways .big { font-family: var(--display); font-size: 26px; line-height: 1.02; text-transform: uppercase; }
+.takeaways p { margin: 0; font-size: 13.5px; color: #222; }
+@media (max-width: 820px) { .takeaways { grid-template-columns: 1fr; } }
+
+.kpis { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 0 36px; }
+.kpis li { display: flex; gap: 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed var(--fg); min-width: 190px; }
+.kpis span:first-child { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.kpis span:last-child { font-weight: 700; margin-left: auto; font-variant-numeric: tabular-nums; font-size: 15px; }
+
+section.sec { padding-top: 56px; display: grid; gap: 22px; min-width: 0; }
+.opener { display: grid; grid-template-columns: auto 1fr; gap: 0 18px; align-items: end; }
+.opener .no { font-family: var(--display); font-size: clamp(52px, 8vw, 88px); line-height: .82; color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+.opener h2 { font-size: clamp(30px, 5vw, 52px); padding-bottom: 3px; }
+.opener .stripes { grid-column: 1 / -1; margin-top: 12px; }
+.note { color: var(--dim); font-size: 13.5px; max-width: 78ch; margin: 0; }
+
+/* Controls & Tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border: 2px solid var(--fg); margin-top: 28px; width: fit-content; max-width: 100%; }
+.tabs button { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; border: 0; background: var(--bg); color: var(--fg); padding: 11px 18px; cursor: pointer; }
+.tabs button + button { border-left: 2px solid var(--fg); }
+.tabs button.active { background: var(--fg); color: var(--bg); }
+.tab-panel { display: none; }
+.tab-panel.active { display: grid; gap: 24px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--fg); }
+.seg button { font: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border: 0; background: var(--bg); color: var(--fg); padding: 7px 11px; cursor: pointer; }
+.seg button + button { border-left: 2px solid var(--fg); }
+.seg button.active { background: var(--fg); color: var(--bg); }
+input[type="text"], input[type="search"], select {
+  font: inherit; font-size: 13.5px; padding: 7px 10px; border: 2px solid var(--fg);
+  background: var(--bg); color: var(--fg);
+}
+input[type="range"] { accent-color: var(--fg); cursor: pointer; }
+.count-lbl { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-left: auto; }
+
+/* Chart box */
+.cbox { border: 2px solid var(--fg); padding: 16px 14px 12px; background: var(--bg); position: relative; overflow-x: auto; }
+.cbox svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; padding-top: 10px; color: var(--dim); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 100; display: none;
+  background: var(--fg); color: var(--bg); padding: 10px 13px; font-size: 12.5px;
+  line-height: 1.4; max-width: 300px; box-shadow: 0 8px 24px rgba(0,0,0,.22);
+}
+.tooltip b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+
+/* Tables */
+.tbox { overflow-x: auto; border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; padding: 10px 9px; border-bottom: 2px solid var(--fg); white-space: nowrap; background: var(--bg); cursor: pointer; user-select: none; }
+th:hover { background: var(--hover); }
+th.sort-asc::after { content: ' ▲'; font-size: 9px; }
+th.sort-desc::after { content: ' ▼'; font-size: 9px; }
+td { padding: 8px 9px; border-bottom: 1px solid var(--faint); vertical-align: middle; }
+td.n, th.n { text-align: right; }
+tbody tr { cursor: pointer; transition: background .1s; }
+tbody tr:hover { background: var(--hover); }
+.rname { font-weight: 700; display: block; }
+.rsub { font-size: 11.5px; color: var(--dim); display: block; }
+
+/* Semantic pills */
+.pill { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.pill-green { background: var(--accent-bg); color: var(--accent); }
+.pill-blue { background: var(--blue-bg); color: var(--blue); }
+.pill-orange { background: var(--orange-bg); color: var(--orange); }
+.pill-red { background: var(--red-bg); color: var(--red); }
+.pill-gray { background: var(--neutral-bg); color: var(--neutral-fg); }
+.num-pos { color: var(--accent); font-weight: 700; }
+.num-neg { color: var(--red); font-weight: 700; }
+
+/* Modal */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 90; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-bg.open { display: flex; }
+.modal { background: var(--bg); border: 2px solid var(--fg); max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px 28px; position: relative; }
+.modal-close { position: absolute; top: 16px; right: 18px; border: 2px solid var(--fg); background: var(--bg); color: var(--fg); font: 700 14px/1 var(--body); padding: 6px 11px; cursor: pointer; text-transform: uppercase; }
+.modal-close:hover { background: var(--fg); color: var(--bg); }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px; }
+@media (max-width: 740px) { .modal-grid { grid-template-columns: 1fr; } }
+
+/* Collapsible Methodology Drawer */
+details.method { margin-top: 56px; border: 2px solid var(--fg); }
+details.method summary { padding: 16px 20px; font-family: var(--display); font-size: 24px; letter-spacing: .03em; text-transform: uppercase; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.method summary::after { content: '+ EXPAND'; font-family: var(--body); font-size: 11px; letter-spacing: .2em; font-weight: 700; }
+details.method[open] summary { border-bottom: 2px solid var(--fg); background: var(--fg); color: var(--bg); }
+details.method[open] summary::after { content: '− CLOSE'; }
+details.method .mbody { padding: 22px 24px; display: grid; gap: 14px; font-size: 13.5px; }
+details.method code { background: #f2f2f2; padding: 2px 6px; font-size: 12.5px; }
+details.method h4 { margin: 8px 0 2px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+
+footer.sitefoot { margin-top: 64px; border-top: 2px solid var(--fg); padding-block: 20px; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+.ambush-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: start; }
+@media (max-width: 860px) { .ambush-grid { grid-template-columns: 1fr; } }
+.panel-box { border: 2px solid var(--fg); padding: 18px 20px; display: grid; gap: 14px; }
+.panel-box h3 { font-family: var(--display); font-size: 26px; text-transform: uppercase; margin: 0; line-height: 1; }
+.gpx-drop { border: 2px dashed var(--fg); padding: 14px; text-align: center; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; background: #fafafa; cursor: pointer; }
+.gpx-drop:hover { background: #efefef; }
+.bar-bg { width: 90px; height: 8px; background: #e8e8e8; display: inline-block; vertical-align: middle; margin-right: 6px; }
+.bar-fg { height: 100%; background: var(--fg); display: block; }
+.slider-stack { display: grid; gap: 10px; }
+.slider-stack label { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.slider-stack input[type="range"] { flex: 1; max-width: 220px; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a href="../wt-intel/" class="brand">LARODA.BIKE · WT INTEL</a>
+  <nav><a href="../wt-intel/" class="">Executive Hub</a><a href="../u23-outliers/" class="">01 · U23 Outliers</a><a href="../kj-durability/" class="">02 · kJ Durability</a><a href="../media-alpha/" class="active">03 · Media & Breakaway</a></nav>
+</div></div>
+<main class="wrap">
+  <div class="kicker">WorldTour Competitive Intelligence · Module 03 · Commercial Attention &amp; Breakaway EV</div>
+  <h1 class="display hero">Breakaway EV &amp;<br>Media Arbitrage</h1>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="takeaways">
+    <div>
+      <span class="tag">01 · Minimum-contract eyeballs</span>
+      <span class="big" id="tk-magnets">Loading...</span>
+      <p id="tk-mag-desc">Underpriced Sponsor Magnets delivering top-decile cross-language press, Wikipedia, and social reach well below elite UCI point cost.</p>
+    </div>
+    <div>
+      <span class="tag">02 · Breakaway survival edge</span>
+      <span class="big" id="tk-brier">Brier &lt; 0.17</span>
+      <p id="tk-brier-desc">Calibrated XGBoost hurdle model separates &gt;60% Week-2/3 lumpy ambush stages from &lt;10% Week-1 flat sprint lockouts on held-out Grand Tours.</p>
+    </div>
+    <div>
+      <span class="tag">03 · Stage × Rider ROI</span>
+      <span class="big">Attack Beats 9th GC</span>
+      <p>Deploying a high-Social-Alpha + high-Conversion raider on a high-survival transition stage multiplies live TV &amp; social impression value.</p>
+    </div>
+  </div>
+
+  <ul class="kpis" id="kpi-bar"></ul>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" class="active" data-tab="t1">01 · Attention Arbitrage</button>
+    <button role="tab" data-tab="t2">02 · Breakaway Raiders &amp; TV ROI</button>
+    <button role="tab" data-tab="t3">03 · Grand Tour Stage Ambush Planner</button>
+  </div>
+
+  <!-- TAB 1: ATTENTION ARBITRAGE -->
+  <div class="tab-panel active" id="t1">
+    <div class="controls">
+      <div class="seg" id="f-resid">
+        <button data-v="raw_points_residual" class="active">Raw Points Alpha (Pure Eyeballs)</button>
+        <button data-v="market_adjusted_residual">Market-Adjusted (Personal Charisma)</button>
+      </div>
+      <div class="seg" id="f-tier">
+        <button data-v="all" class="active">All Tiers</button>
+        <button data-v="WT">WT</button>
+        <button data-v="PRT">ProTeam</button>
+        <button data-v="U23">U23 / CT</button>
+      </div>
+      <select id="f-arch">
+        <option value="all">All Archetypes</option>
+        <option value="Underpriced Sponsor Magnets">Underpriced Sponsor Magnets</option>
+        <option value="Unicorn Megastars">Unicorn Megastars</option>
+        <option value="Quiet Points Grinders">Quiet Points Grinders</option>
+        <option value="Fair-Value Contenders">Fair-Value Contenders</option>
+        <option value="Low-Visibility Pack Fillers">Low-Visibility Pack Fillers</option>
+      </select>
+      <select id="f-plat">
+        <option value="all">All Platforms</option>
+        <option value="ig">Has Instagram</option>
+        <option value="tt">Has TikTok</option>
+        <option value="yt">Has YouTube</option>
+        <option value="wiki">High Wiki (&gt;20k)</option>
+      </select>
+      <input type="search" id="f-q1" placeholder="Search rider, team, nation...">
+      <span class="count-lbl" id="c1"></span>
+    </div>
+
+    <div class="cbox">
+      <svg id="media-scatter" viewBox="0 0 920 430" role="img" aria-label="UCI Points vs Composite Media Attention scatter"></svg>
+      <div class="legend">
+        <span><i class="dot" style="background:#17602f"></i> Underpriced Sponsor Magnets (High Media Alpha · Bargain Cost)</span>
+        <span><i class="dot" style="background:#1d3a6e"></i> Unicorn Megastars (High Points + Massive Alpha)</span>
+        <span><i class="dot" style="background:#c94d1a"></i> Quiet Points Grinders (High Points · Negative Media Alpha)</span>
+        <span><i class="dot" style="background:#9a9a9a"></i> Fair-Value / Pack Fillers</span>
+      </div>
+    </div>
+
+    <div class="tbox">
+      <table id="tbl1">
+        <thead>
+          <tr>
+            <th data-k="full_name">Rider &amp; Team</th>
+            <th data-k="archetype">Archetype</th>
+            <th data-k="uci_points_2026" class="n">2026 UCI Pts</th>
+            <th data-k="total_attention_index" class="n">Attention Idx</th>
+            <th data-k="raw_points_residual" class="n sort-desc">Media Alpha</th>
+            <th data-k="sponsor_arbitrage_score" class="n">Arbitrage Score</th>
+            <th data-k="wiki_pageviews_2026" class="n">2026 Wiki Views</th>
+            <th data-k="press_mentions_12m" class="n">Press (Outlets)</th>
+            <th data-k="ig_followers" class="n">IG Followers</th>
+            <th data-k="yt_mention_views_12m" class="n">YT 12m Views</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 2: BREAKAWAY RAIDERS & TV ROI -->
+  <div class="tab-panel" id="t2">
+    <p class="note">Ranks WorldTour &amp; ProTeam attackers by primary breakaway entry frequency, conditional win conversion once inside a surviving move, live broadcast TV minutes per race day, and combined Sponsor ROI (TV exposure amplified by rider social multiplier).</p>
+    <div class="controls">
+      <input type="search" id="f-q2" placeholder="Search raider or team...">
+      <span class="count-lbl" id="c2"></span>
+    </div>
+    <div class="tbox">
+      <table id="tbl2">
+        <thead>
+          <tr>
+            <th data-k="full_name">Rider &amp; Team</th>
+            <th data-k="archetype">Media Archetype</th>
+            <th data-k="n_breakaway_entries" class="n">Break Entries</th>
+            <th data-k="breakaway_entry_pct" class="n">Entry Rate</th>
+            <th data-k="n_breakaway_wins" class="n">Break Wins</th>
+            <th data-k="breakaway_win_conv_pct" class="n">Win Conv %</th>
+            <th data-k="live_tv_min_per_race_day" class="n">Live TV Min/Day</th>
+            <th data-k="social_amplification_mult" class="n">Social Amp</th>
+            <th data-k="combined_sponsor_roi" class="n sort-desc">Combined ROI</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: INTERACTIVE GRAND TOUR STAGE AMBUSH PLANNER -->
+  <div class="tab-panel" id="t3">
+    <p class="note">Select a preloaded 2025/2026 Grand Tour (or upload any custom <code>.gpx</code> stage file) and toggle the live GC race state below. Stage survival probabilities recalculate dynamically and rank the top 5 rider deployments by <code>TotalStageROI(i, t)</code>.</p>
+
+    <div class="controls">
+      <select id="gt-select"></select>
+      <label class="gpx-drop" for="gpx-upload">+ Upload Custom Stage .GPX File (Client-Side Parser)<input type="file" id="gpx-upload" accept=".gpx" style="display:none"></label>
+    </div>
+
+    <div class="ambush-grid">
+      <div>
+        <div class="tbox">
+          <table id="tbl3">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th class="n">Dist / Elev</th>
+                <th class="n">1st 25km</th>
+                <th class="n">Profile</th>
+                <th class="n">Break Win P</th>
+                <th>Actual</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="kicker">Interactive GC State Simulator</div>
+        <h3 id="amb-stage-title">Select a Stage</h3>
+        <p class="note" id="amb-stage-meta"></p>
+
+        <div class="slider-stack">
+          <label>GC Leader Margin (sec): <input type="range" id="sl-gc" min="0" max="420" step="10" value="60"><span id="vl-gc">60s</span></label>
+          <label>Winless Sprint Teams Left: <input type="range" id="sl-sp" min="0" max="10" step="1" value="3"><span id="vl-sp">3</span></label>
+          <label>Next Stage Difficulty: <input type="range" id="sl-nx" min="0" max="350" step="10" value="150"><span id="vl-nx">150</span></label>
+        </div>
+
+        <div style="border-top:2px solid #000;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline">
+          <span class="kicker">Simulated Breakaway Win Prob</span>
+          <span class="display" id="amb-prob" style="font-size:44px;color:var(--accent)">—</span>
+        </div>
+
+        <div class="kicker" style="margin-top:4px">Top 5 Recommended Rider Deployments (Stage × Rider ROI)</div>
+        <div id="amb-riders" style="display:grid;gap:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <details class="method">
+    <summary>Methodology &amp; Data Boundaries</summary>
+    <div class="mbody" id="method-body"></div>
+  </details>
+
+  <footer class="sitefoot">
+    <span>laroda.bike · WorldTour Competitive Intelligence Suite</span>
+    <span id="foot-date"></span>
+  </footer>
+</main>
+<div class="tooltip" id="tip"></div>
+
+<script>
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, d=1) => (v == null || isNaN(v)) ? 'N/A' : Number(v).toLocaleString('en-GB', {minimumFractionDigits:d, maximumFractionDigits:d});
+const fmtInt = v => (v == null || isNaN(v)) ? 'N/A' : Number(v).toLocaleString('en-GB', {maximumFractionDigits:0});
+const fmtCompact = v => {
+  if (v == null || isNaN(v)) return 'N/A';
+  if (v >= 1e6) return (v/1e6).toFixed(1) + 'M';
+  if (v >= 1e3) return (v/1e3).toFixed(1) + 'K';
+  return String(Math.round(v));
+};
+const ACOL = {'Underpriced Sponsor Magnets':'#17602f', 'Unicorn Megastars':'#1d3a6e', 'Quiet Points Grinders':'#c94d1a', 'Fair-Value Contenders':'#666666', 'Low-Visibility Pack Fillers':'#b0b0b0'};
+const APILL = {'Underpriced Sponsor Magnets':'pill-green', 'Unicorn Megastars':'pill-blue', 'Quiet Points Grinders':'pill-orange', 'Fair-Value Contenders':'pill-gray', 'Low-Visibility Pack Fillers':'pill-gray'};
+const tip = document.getElementById('tip');
+let DATA = null;
+let s1 = { resid:'raw_points_residual', tier:'all', arch:'all', plat:'all', q:'', sortKey:'raw_points_residual', sortDir:-1 };
+let s2 = { q:'', sortKey:'combined_sponsor_roi', sortDir:-1 };
+let selectedStage = null, customStages = [];
+
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.display = 'block';
+  tip.style.left = Math.min(window.innerWidth - 320, ev.clientX + 14) + 'px';
+  tip.style.top = Math.min(window.innerHeight - 160, ev.clientY + 14) + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+
+// --- TAB 1 ---
+function filt1() {
+  const q = s1.q.trim().toLowerCase();
+  return DATA.media_riders.filter(r => {
+    if (s1.tier === 'WT' && r.tier !== 'WT') return false;
+    if (s1.tier === 'PRT' && r.tier !== 'PRT') return false;
+    if (s1.tier === 'U23' && !['U23_DEV','CT'].includes(r.tier)) return false;
+    if (s1.arch !== 'all' && r.archetype !== s1.arch) return false;
+    if (s1.plat === 'ig' && !r.instagram_handle) return false;
+    if (s1.plat === 'tt' && !r.tiktok_handle) return false;
+    if (s1.plat === 'yt' && !r.youtube_channel_id && !(r.yt_mention_views_12m > 10000)) return false;
+    if (s1.plat === 'wiki' && !(r.wiki_pageviews_2026 >= 20000)) return false;
+    if (q && !((r.full_name||'').toLowerCase().includes(q) || (r.team_2026||'').toLowerCase().includes(q) || (r.nationality||'').toLowerCase().includes(q))) return false;
+    return true;
+  }).sort((a,b) => {
+    const k = s1.sortKey, va = a[k] ?? -1e9, vb = b[k] ?? -1e9;
+    return typeof va === 'string' ? s1.sortDir * va.localeCompare(vb) : s1.sortDir * (va - vb);
+  });
+}
+
+function renderTab1() {
+  const rows = filt1();
+  document.getElementById('c1').textContent = `Showing ${Math.min(120, rows.length)} of ${rows.length} riders`;
+  const svg = document.getElementById('media-scatter');
+  const W = 920, H = 430, pad = {l:58, r:26, t:22, b:46};
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const maxLog = Math.log10(Math.max(12000, ...DATA.media_riders.map(r => (r.uci_points_2026||0) + 10)));
+  const xS = pts => pad.l + (Math.log10((pts||0) + 10) - 1) / (maxLog - 1) * iw;
+  const yS = att => pad.t + (1 - Math.max(0, Math.min(100, att||0)) / 100) * ih;
+
+  let out = '';
+  // Shaded Bargain Sponsor Magnet zone
+  out += `<rect x="${pad.l}" y="${pad.t}" width="${xS(650)-pad.l}" height="${yS(48)-pad.t}" fill="#dff1e5" opacity="0.5"/>`;
+  out += `<text x="${pad.l+8}" y="${pad.t+16}" font-size="11" font-weight="700" fill="#17602f" letter-spacing="1">BARGAIN SPONSOR MAGNET ZONE (HIGH ATTENTION · MODEST UCI PTS)</text>`;
+  for (const yv of [20, 40, 60, 80, 100]) {
+    out += `<line x1="${pad.l}" y1="${yS(yv)}" x2="${W-pad.r}" y2="${yS(yv)}" stroke="#ececec"/>`;
+    out += `<text x="${pad.l-8}" y="${yS(yv)+4}" text-anchor="end" font-size="10.5" fill="#5e5e5e">${yv}</text>`;
+  }
+  for (const xv of [0, 50, 200, 1000, 5000]) {
+    const x = xS(xv);
+    out += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H-pad.b}" stroke="#ececec"/>`;
+    out += `<text x="${x}" y="${H-pad.b+18}" text-anchor="middle" font-size="10.5" fill="#5e5e5e">${xv}</text>`;
+  }
+  out += `<line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" stroke="#000" stroke-width="1.5"/>`;
+  out += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}" stroke="#000" stroke-width="1.5"/>`;
+  out += `<text x="${pad.l+iw/2}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="700" fill="#000">2026 UCI POINTS (LOG SCALE)</text>`;
+  out += `<text x="16" y="${pad.t+ih/2}" text-anchor="middle" font-size="12" font-weight="700" fill="#000" transform="rotate(-90 16 ${pad.t+ih/2})">COMPOSITE MEDIA ATTENTION INDEX (0–100)</text>`;
+
+  rows.forEach(r => {
+    const cx = xS(r.uci_points_2026||0), cy = yS(r.total_attention_index||0);
+    const col = ACOL[r.archetype] || '#888';
+    const big = r.archetype === 'Underpriced Sponsor Magnets' || r.archetype === 'Unicorn Megastars';
+    out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${big?5.2:3.8}" fill="${col}" fill-opacity="${big?0.85:0.55}" stroke="#fff" stroke-width="0.7" data-uid="${esc(r.rider_uid)}" style="cursor:pointer"/>`;
+  });
+
+  // Label top 5 Sponsor Magnets + top 3 Unicorns
+  const labM = rows.filter(r => r.archetype === 'Underpriced Sponsor Magnets').sort((a,b) => (b[s1.resid]||0) - (a[s1.resid]||0)).slice(0, 5);
+  const labU = rows.filter(r => r.archetype === 'Unicorn Megastars').sort((a,b) => (b.total_attention_index||0) - (a.total_attention_index||0)).slice(0, 3);
+  [...labM, ...labU].forEach((r, i) => {
+    const cx = xS(r.uci_points_2026||0), cy = yS(r.total_attention_index||0);
+    out += `<text x="${(cx+7).toFixed(1)}" y="${(cy+(i%2?-6:12)).toFixed(1)}" font-size="10.5" font-weight="700" fill="#000" pointer-events="none">${esc(r.full_name.split(' ').slice(-2).join(' '))}</text>`;
+  });
+  svg.innerHTML = out;
+  const byUid = new Map(rows.map(r => [r.rider_uid, r]));
+  svg.querySelectorAll('circle').forEach(c => {
+    const r = byUid.get(c.dataset.uid);
+    c.addEventListener('mousemove', ev => showTip(ev, `<b>${esc(r.full_name)} (${esc(r.nationality)})</b>${esc(r.team_2026||'')} · ${esc(r.archetype)}<br>Attention Idx: <b>${fmt(r.total_attention_index,1)}</b> · UCI Pts: ${fmtInt(r.uci_points_2026)}<br>Media Alpha (${s1.resid==='raw_points_residual'?'Raw':'Mkt-Adj'}): <b>${r[s1.resid]>=0?'+':''}${fmt(r[s1.resid],2)}σ</b><br>2026 Wiki: ${fmtCompact(r.wiki_pageviews_2026)} (${r.wiki_lang_count||0} langs) · Press: ${fmtInt(r.press_mentions_12m)}<br>IG: ${r.instagram_handle ? '@'+esc(r.instagram_handle)+' ('+fmtCompact(r.ig_followers)+')' : 'N/A'}`));
+    c.addEventListener('mouseleave', hideTip);
+  });
+
+  document.querySelector('#tbl1 tbody').innerHTML = rows.slice(0, 120).map(r => `
+    <tr>
+      <td><span class="rname">${esc(r.full_name)} <span style="font-weight:400;color:var(--dim)">(${esc(r.nationality)})</span></span><span class="rsub">${esc(r.team_2026||'—')} · ${esc(r.tier)}</span></td>
+      <td><span class="pill ${APILL[r.archetype]||'pill-gray'}">${esc(r.archetype)}</span></td>
+      <td class="n">${fmtInt(r.uci_points_2026)}</td>
+      <td class="n"><b>${fmt(r.total_attention_index,1)}</b></td>
+      <td class="n ${(r[s1.resid]||0)>=0.55?'num-pos':((r[s1.resid]||0)<=-0.35?'num-neg':'')}">${(r[s1.resid]||0)>=0?'+':''}${fmt(r[s1.resid],2)}σ</td>
+      <td class="n"><b>${fmt(r.sponsor_arbitrage_score,1)}</b></td>
+      <td class="n">${fmtCompact(r.wiki_pageviews_2026)}<span class="rsub">${r.wiki_lang_count||0} langs</span></td>
+      <td class="n">${r.press_mentions_12m != null ? r.press_mentions_12m : 'N/A'}<span class="rsub">${r.unique_outlets_12m != null ? r.unique_outlets_12m+' outlets' : ''}</span></td>
+      <td class="n">${r.ig_followers != null ? fmtCompact(r.ig_followers) : (r.instagram_handle ? 'N/A (handle ✓)' : 'N/A')}</td>
+      <td class="n">${r.yt_mention_views_12m > 0 ? fmtCompact(r.yt_mention_views_12m) : 'N/A'}</td>
+    </tr>
+  `).join('');
+}
+
+// --- TAB 2 ---
+function renderTab2() {
+  const q = s2.q.trim().toLowerCase();
+  const rows = DATA.breakaway_riders.filter(r =>
+    !q || (r.full_name||'').toLowerCase().includes(q) || (r.team_2026||'').toLowerCase().includes(q) || (r.nationality||'').toLowerCase().includes(q)
+  ).sort((a,b) => {
+    const k = s2.sortKey, va = a[k] ?? -1e9, vb = b[k] ?? -1e9;
+    return typeof va === 'string' ? s2.sortDir * va.localeCompare(vb) : s2.sortDir * (va - vb);
+  });
+  document.getElementById('c2').textContent = `Showing ${Math.min(120, rows.length)} of ${rows.length} breakaway raiders`;
+  document.querySelector('#tbl2 tbody').innerHTML = rows.slice(0, 120).map(r => `
+    <tr>
+      <td><span class="rname">${esc(r.full_name)} <span style="font-weight:400;color:var(--dim)">(${esc(r.nationality)})</span></span><span class="rsub">${esc(r.team_2026||'—')}</span></td>
+      <td><span class="pill ${APILL[r.archetype]||'pill-gray'}">${esc(r.archetype)}</span></td>
+      <td class="n">${r.n_breakaway_entries}<span class="rsub">/ ${r.n_non_sprint_starts} st</span></td>
+      <td class="n">${fmt(r.breakaway_entry_pct,1)}%</td>
+      <td class="n"><b>${r.n_breakaway_wins}</b></td>
+      <td class="n">${fmt(r.breakaway_win_conv_pct,1)}%</td>
+      <td class="n"><span class="bar-bg"><i class="bar-fg" style="width:${Math.min(100, r.live_tv_min_per_race_day*2.2)}%"></i></span><b>${fmt(r.live_tv_min_per_race_day,1)}m</b></td>
+      <td class="n">${fmt(r.social_amplification_mult,2)}×</td>
+      <td class="n num-pos"><b>${fmt(r.combined_sponsor_roi,1)}</b></td>
+    </tr>
+  `).join('');
+}
+
+// --- TAB 3: AMBUSH PLANNER ---
+function simProb(st, gcSec, winlessSp, nextPs) {
+  // Base calibrated model log-odds + interactive game-theory delta
+  const baseP = Math.max(0.02, Math.min(0.95, st.p_breakaway_win || 0.25));
+  let logit = Math.log(baseP / (1 - baseP));
+  const dGc = Math.log1p(gcSec) - Math.log1p(st.gc_leader_margin_sec || 30);
+  const dSp = winlessSp - (st.winless_sprint_teams_rem ?? 3);
+  const dNx = (nextPs - (st.next_stage_profile_score ?? 100)) / 100;
+  logit += 0.28 * dGc - 0.16 * dSp + 0.30 * dNx;
+  return 1 / (1 + Math.exp(-logit));
+}
+
+function updateAmbushDetail() {
+  if (!selectedStage) return;
+  const gcSec = Number(document.getElementById('sl-gc').value);
+  const winlessSp = Number(document.getElementById('sl-sp').value);
+  const nextPs = Number(document.getElementById('sl-nx').value);
+  document.getElementById('vl-gc').textContent = gcSec + 's';
+  document.getElementById('vl-sp').textContent = String(winlessSp);
+  document.getElementById('vl-nx').textContent = String(nextPs);
+
+  const p = simProb(selectedStage, gcSec, winlessSp, nextPs);
+  document.getElementById('amb-stage-title').textContent = `${selectedStage.race_name} · ${selectedStage.stage}`;
+  document.getElementById('amb-stage-meta').textContent = `${fmt(selectedStage.distance_km,1)} km · ${fmtInt(selectedStage.elevation_gain_m)} m climb · First 25 km: +${fmtInt(selectedStage.first_25km_elev_gain)} m (max ${fmt(selectedStage.first_25km_max_grad,1)}%) · Profile ${fmtInt(selectedStage.profile_score)}`;
+  const pEl = document.getElementById('amb-prob');
+  pEl.textContent = (p * 100).toFixed(1) + '%';
+  pEl.style.color = p >= 0.50 ? '#17602f' : (p >= 0.25 ? '#c94d1a' : '#962a23');
+
+  // Rank riders by unified TotalStageROI(i, t)
+  const ranked = DATA.breakaway_riders.map(r => {
+    const pWin = p * ((r.breakaway_win_conv_pct || 10) / 100) * Math.min(1.5, (r.breakaway_entry_pct || 10) / 18);
+    const expTv = (105 * (r.breakaway_entry_pct || 10) / 100) * (0.4 + 0.6 * p);
+    const roi = 140 * pWin + 0.65 * expTv * (1 + (r.social_amplification_mult || 0.5));
+    return { ...r, stage_roi: roi, exp_tv: expTv };
+  }).sort((a,b) => b.stage_roi - a.stage_roi).slice(0, 5);
+
+  document.getElementById('amb-riders').innerHTML = ranked.map((r, i) => `
+    <div style="border:1.5px solid #000;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <b>#${i+1} ${esc(r.full_name)}</b> <span style="color:var(--dim);font-size:12px">(${esc(r.team_2026)})</span>
+        <div style="font-size:11.5px;color:var(--dim)">Entry ${fmt(r.breakaway_entry_pct,1)}% · Win Conv ${fmt(r.breakaway_win_conv_pct,1)}% · Social ${fmt(r.social_amplification_mult,2)}× · Exp TV ${fmt(r.exp_tv,0)}m</div>
+      </div>
+      <div style="text-align:right"><span class="pill pill-green">ROI ${fmt(r.stage_roi,1)}</span></div>
+    </div>
+  `).join('');
+}
+
+function renderAmbushTable() {
+  const selRace = document.getElementById('gt-select').value;
+  const allSt = [...customStages, ...DATA.grand_tour_stages];
+  const rows = allSt.filter(s => `${s.season} ${s.race_name}` === selRace).sort((a,b) => (b.p_breakaway_win||0) - (a.p_breakaway_win||0));
+  if (!selectedStage || `${selectedStage.season} ${selectedStage.race_name}` !== selRace) selectedStage = rows[0] || null;
+  if (selectedStage) {
+    document.getElementById('sl-gc').value = Math.min(420, Math.round(selectedStage.gc_leader_margin_sec || 40));
+    document.getElementById('sl-sp').value = Math.min(10, selectedStage.winless_sprint_teams_rem ?? 3);
+    document.getElementById('sl-nx').value = Math.min(350, Math.round(selectedStage.next_stage_profile_score || 100));
+  }
+  document.querySelector('#tbl3 tbody').innerHTML = rows.map(st => {
+    const p = (st.p_breakaway_win || 0) * 100;
+    const cls = p >= 55 ? 'pill-green' : (p >= 25 ? 'pill-orange' : 'pill-gray');
+    const isSel = selectedStage && selectedStage.route_id === st.route_id;
+    return `<tr data-id="${esc(st.route_id)}" style="${isSel ? 'background:#dff1e5' : ''}">
+      <td><span class="rname">${esc(st.stage)}</span><span class="rsub">${esc(st.stage_date||'')}</span></td>
+      <td class="n">${fmt(st.distance_km,0)} km<span class="rsub">+${fmtInt(st.elevation_gain_m)} m</span></td>
+      <td class="n">+${fmtInt(st.first_25km_elev_gain)} m<span class="rsub">${fmt(st.first_25km_max_grad,1)}%</span></td>
+      <td class="n">${fmtInt(st.profile_score)}</td>
+      <td class="n"><span class="pill ${cls}">${p.toFixed(1)}%</span></td>
+      <td>${st.breakaway_won == null ? 'Custom GPX' : (st.breakaway_won ? '<b>Break Won</b>' : 'Peloton')}</td>
+    </tr>`;
+  }).join('');
+  const byId = new Map(rows.map(s => [s.route_id, s]));
+  document.querySelectorAll('#tbl3 tbody tr').forEach(tr => tr.addEventListener('click', () => {
+    selectedStage = byId.get(tr.dataset.id);
+    renderAmbushTable();
+  }));
+  updateAmbushDetail();
+}
+
+// Client-side GPX upload parser
+document.getElementById('gpx-upload').addEventListener('change', ev => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const doc = new DOMParser().parseFromString(reader.result, 'text/xml');
+      const pts = [...doc.querySelectorAll('trkpt')].map(n => ({
+        lat: parseFloat(n.getAttribute('lat')), lon: parseFloat(n.getAttribute('lon')),
+        ele: parseFloat(n.querySelector('ele')?.textContent || '0')
+      })).filter(p => !isNaN(p.lat) && !isNaN(p.lon));
+      if (pts.length < 10) { alert('GPX track has too few trackpoints.'); return; }
+      let dist = 0, elev = 0, e25 = 0, maxG25 = 0;
+      const hav = (a,b) => {
+        const R=6371, dLat=(b.lat-a.lat)*Math.PI/180, dLon=(b.lon-a.lon)*Math.PI/180;
+        const x = Math.sin(dLat/2)**2 + Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;
+        return 2*R*Math.asin(Math.sqrt(x));
+      };
+      for (let i=1; i<pts.length; i++) {
+        const d = hav(pts[i-1], pts[i]);
+        const dz = pts[i].ele - pts[i-1].ele;
+        dist += d;
+        if (dz > 0 && dz < 40) elev += dz;
+        if (dist <= 25) {
+          if (dz > 0 && dz < 40) e25 += dz;
+          if (d > 0.05) maxG25 = Math.max(maxG25, Math.min(18, (dz / (d*1000)) * 100));
+        }
+      }
+      const elevPerKm = elev / Math.max(1, dist);
+      const prof = Math.round(elevPerKm * 7.5);
+      // Heuristic calibrated breakaway probability from GPX geometry
+      const logit = -2.1 + 0.011 * prof + 0.0022 * e25 + 0.06 * maxG25 + (dist > 180 ? 0.35 : 0);
+      const p = 1 / (1 + Math.exp(-logit));
+      const st = {
+        route_id: 'custom_' + Date.now(), season: 2027, race_name: 'Custom Uploaded GPX',
+        stage: file.name.replace(/\.gpx$/i, ''), stage_date: 'Custom Upload',
+        distance_km: dist, elevation_gain_m: elev, profile_score: prof,
+        first_25km_elev_gain: e25, first_25km_max_grad: maxG25,
+        gc_leader_margin_sec: 90, next_stage_profile_score: 180, winless_sprint_teams_rem: 2,
+        p_breakaway_win: p, breakaway_won: null
+      };
+      customStages.unshift(st);
+      const sel = document.getElementById('gt-select');
+      const optVal = '2027 Custom Uploaded GPX';
+      if (![...sel.options].some(o => o.value === optVal)) sel.add(new Option(optVal, optVal), 0);
+      sel.value = optVal;
+      selectedStage = st;
+      renderAmbushTable();
+    } catch (err) { alert('Could not parse GPX file: ' + err.message); }
+  };
+  reader.readAsText(file);
+});
+
+fetch('data/media_breakaway_2026.json').then(r => r.json()).then(d => {
+  DATA = d;
+  const m = d.meta;
+  const topMag = d.media_riders.filter(r => r.archetype === 'Underpriced Sponsor Magnets').sort((a,b) => b.raw_points_residual - a.raw_points_residual).slice(0, 3);
+  document.getElementById('tk-magnets').textContent = topMag.map(r => r.full_name.split(' ').slice(-1)[0]).join(' · ');
+  document.getElementById('tk-mag-desc').textContent = `Highest positive Media Alpha on modest UCI points: ${topMag.map(r => `${r.full_name} (+${fmt(r.raw_points_residual,2)}σ)`).join(', ')}.`;
+  document.getElementById('tk-brier').textContent = `GT Brier ${fmt(m.test_gt_brier,3)} · AUC ${fmt(m.test_gt_auc,2)}`;
+  document.getElementById('kpi-bar').innerHTML = `
+    <li><span>Riders Profiled (WT/PRT/U23)</span><span>${m.n_media_riders}</span></li>
+    <li><span>WT Wiki Coverage</span><span>${fmt(m.wt_wiki_coverage_pct,1)}%</span></li>
+    <li><span>WT Press Coverage</span><span>${fmt(m.wt_press_coverage_pct,1)}%</span></li>
+    <li><span>WT Verified Social Handles</span><span>${fmt(m.wt_social_handle_pct,1)}%</span></li>
+    <li><span>2025–26 GT Brier Score</span><span>${fmt(m.test_gt_brier,3)}</span></li>`;
+  document.getElementById('foot-date').textContent = `Updated ${m.generated_at} · Zero fabricated data`;
+
+  // Populate Grand Tour selector
+  const races = [...new Set(d.grand_tour_stages.map(s => `${s.season} ${s.race_name}`))];
+  document.getElementById('gt-select').innerHTML = races.map(rc => `<option value="${esc(rc)}">${esc(rc)}</option>`).join('');
+
+  document.getElementById('method-body').innerHTML = `
+    <h4>1. Multi-Channel Attention Index &amp; Media Alpha Residual</h4>
+    <p>Combines PCA-weighted Earned Media (cross-language 2026 Wikipedia Pageviews across 12 language editions + 12-month editorial press volume &amp; unique media domains) and Owned Social/Video (verified public Instagram followers, YouTube 12m mention views via <code>yt-dlp</code>, and Wikidata-verified platform handles) into <code>Total_Attention_Index</code> (0–100). Expected attention is fitted via OLS: <code>log(A_i) = &beta;0 + f(log(UCI_Pts+10)) + &beta;2&middot;WT + &beta;3&middot;GT_Starts [+ &gamma;_nat] + &epsilon;_media</code> (Raw R&sup2; = <b>${fmt(m.ols_r2_raw_points,3)}</b>; Market-Adjusted R&sup2; = <b>${fmt(m.ols_r2_market_adj,3)}</b>).</p>
+    <h4>2. Breakaway Survival Hurdle Model &amp; Unified Deployment ROI</h4>
+    <p>Calibrated XGBoost trained strictly on 2021–2024 WT stages and evaluated on held-out 2025–2026 Grand Tours: Brier Score = <b>${fmt(m.test_gt_brier,4)}</b>, ROC-AUC = <b>${fmt(m.test_gt_auc,3)}</b>, Week-2/3 lumpy max P = <b>${(m.w23_lumpy_max_p*100).toFixed(1)}%</b>, Week-1 flat sprint mean P = <b>${(m.w1_flat_mean_p*100).toFixed(1)}%</b>. Predictors include GPX first-25km gain/gradient, morning GC margin &times; next-stage profile score, winless sprint teams remaining, and 3-day cumulative race kJ.</p>
+    <h4>3. Platform Coverage Audit &amp; Data Boundaries</h4>
+    <p>${esc(m.data_boundary)} WT coverage verified: Wiki <b>${fmt(m.wt_wiki_coverage_pct,1)}%</b>, Press <b>${fmt(m.wt_press_coverage_pct,1)}%</b>, Social Handles <b>${fmt(m.wt_social_handle_pct,1)}%</b>, Public IG Followers <b>${fmt(m.wt_ig_followers_pct,1)}%</b>. Internal team contract salaries and Nielsen/Blinkfire broadcast CPMs plug directly into the denominator of <code>SponsorArbitrageScore</code>.</p>`;
+
+  renderTab1();
+  renderTab2();
+  renderAmbushTable();
+});
+
+// Tab switching & event wiring
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x===b));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id===b.dataset.tab));
+}));
+document.querySelectorAll('#f-resid button').forEach(b => b.addEventListener('click', () => {
+  s1.resid = b.dataset.v; s1.sortKey = b.dataset.v;
+  document.querySelectorAll('#f-resid button').forEach(x => x.classList.toggle('active', x===b));
+  renderTab1();
+}));
+document.querySelectorAll('#f-tier button').forEach(b => b.addEventListener('click', () => {
+  s1.tier = b.dataset.v;
+  document.querySelectorAll('#f-tier button').forEach(x => x.classList.toggle('active', x===b));
+  renderTab1();
+}));
+document.getElementById('f-arch').addEventListener('change', e => { s1.arch = e.target.value; renderTab1(); });
+document.getElementById('f-plat').addEventListener('change', e => { s1.plat = e.target.value; renderTab1(); });
+document.getElementById('f-q1').addEventListener('input', e => { s1.q = e.target.value; renderTab1(); });
+document.getElementById('f-q2').addEventListener('input', e => { s2.q = e.target.value; renderTab2(); });
+document.getElementById('gt-select').addEventListener('change', () => { selectedStage = null; renderAmbushTable(); });
+['sl-gc','sl-sp','sl-nx'].forEach(id => document.getElementById(id).addEventListener('input', updateAmbushDetail));
+
+document.querySelectorAll('#tbl1 th[data-k]').forEach(th => th.addEventListener('click', () => {
+  const k = th.dataset.k === 'raw_points_residual' ? s1.resid : th.dataset.k;
+  if (s1.sortKey === k) s1.sortDir *= -1; else { s1.sortKey = k; s1.sortDir = -1; }
+  document.querySelectorAll('#tbl1 th').forEach(x => x.classList.remove('sort-asc','sort-desc'));
+  th.classList.add(s1.sortDir === 1 ? 'sort-asc' : 'sort-desc');
+  renderTab1();
+}));
+document.querySelectorAll('#tbl2 th[data-k]').forEach(th => th.addEventListener('click', () => {
+  const k = th.dataset.k;
+  if (s2.sortKey === k) s2.sortDir *= -1; else { s2.sortKey = k; s2.sortDir = -1; }
+  document.querySelectorAll('#tbl2 th').forEach(x => x.classList.remove('sort-asc','sort-desc'));
+  th.classList.add(s2.sortDir === 1 ? 'sort-asc' : 'sort-desc');
+  renderTab2();
+}));
+</script>
+</body>
+</html>
