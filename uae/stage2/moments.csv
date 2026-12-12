@@ -1,0 +1,12 @@
+kind,name,start_m,end_m,avg,gain
+turn,right,500.1,500.1,78.1,
+turn,right,747.6,747.6,76.6,
+turn,left,1517.5,1517.5,-54.0,
+turn,left,2435.6,2435.6,-30.5,
+turn,left,5075.2,5075.2,-361.8,
+turn,left,6127.2,6127.2,-90.8,
+turn,left,7649.0,7649.0,-48.5,
+turn,right,9361.1,9361.1,35.7,
+turn,left,9944.9,9944.9,-54.3,
+turn,left,10642.0,10642.0,-32.5,
+turn,right,11254.2,11254.2,32.7,

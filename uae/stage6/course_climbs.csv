@@ -1,0 +1,3 @@
+pass,name,road,start_m,end_m,length_m,gain_m,avg_pct,max_grade_pct,start_ele,end_ele
+1,Climb,,153160.0,159280.0,6120,230,3.8,,252,483
+1,Jebel Hafeet,,160140.0,166900.0,6760,528,7.8,,510,1038

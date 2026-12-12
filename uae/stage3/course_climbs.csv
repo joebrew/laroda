@@ -1,0 +1,5 @@
+pass,name,road,start_m,end_m,length_m,gain_m,avg_pct,max_grade_pct,start_ele,end_ele
+1,Climb,,47620.0,48880.0,1260,42,3.3,,23,64
+1,Climb,,168340.0,172900.0,4560,273,6.0,,160,433
+1,Climb,,173300.0,174300.0,1000,116,11.7,,410,526
+1,Jebel Mobrah,,175940.0,182687.9,6748,798,11.8,,426,1224
