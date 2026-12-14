@@ -138,7 +138,7 @@ details.method h4 { margin: 8px 0 2px; font-size: 12px; letter-spacing: .16em; t
 
 footer.sitefoot { margin-top: 64px; border-top: 2px solid var(--fg); padding-block: 20px; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-.hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--fg); border-left: 2px solid var(--fg); margin-top: 28px; }
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 2px solid var(--fg); border-left: 2px solid var(--fg); margin-top: 28px; }
 .hub-card { position: relative; border-right: 2px solid var(--fg); border-bottom: 2px solid var(--fg); padding: 26px 22px 28px; display: flex; flex-direction: column; gap: 12px; transition: background .18s, color .18s; text-decoration: none; }
 .hub-card:hover { background: var(--fg); color: var(--bg); }
 .hub-card:hover .dim, .hub-card:hover .kicker { color: #d0d0d0; }
@@ -158,7 +158,7 @@ footer.sitefoot { margin-top: 64px; border-top: 2px solid var(--fg); padding-blo
 <body>
 <div class="topbar"><div class="in">
   <a href="../wt-intel/" class="brand">LARODA.BIKE · WT INTEL</a>
-  <nav><a href="../wt-intel/" class="active">Executive Hub</a><a href="../u23-outliers/" class="">01 · U23 Outliers</a><a href="../kj-durability/" class="">02 · kJ Durability</a><a href="../media-alpha/" class="">03 · Media & Breakaway</a></nav>
+  <nav><a href="../wt-intel/" class="active">Executive Hub</a><a href="../u23-outliers/" class="">01 · U23 Outliers</a><a href="../kj-durability/" class="">02 · kJ Durability</a><a href="../media-alpha/" class="">03 · Media & Breakaway</a><a href="../outlier/" class="">04 · Your benchmark</a></nav>
 </div></div>
 <main class="wrap">
   <div class="kicker">La Roda · WorldTour Competitive Intelligence Suite · 2019–2026 Verified Data</div>
@@ -201,6 +201,15 @@ footer.sitefoot { margin-top: 64px; border-top: 2px solid var(--fg); padding-blo
       <p class="dim" style="margin:0;font-size:13.5px">Cross-language Wikipedia, press, YouTube, and verified social reach per UCI point + calibrated Grand Tour Breakaway EV &amp; live GPX stage ambush planner.</p>
       <p style="margin:0;font-size:12.5px"><b>Sponsor Magnets:</b> DE VRIES Hartthijs, VAN KERCKHOVE Matisse, DE BOD Stefan</p>
       <span class="cta-link">Open Media &amp; EV App &rarr;</span>
+    </a>
+
+    <a class="hub-card" href="../outlier/">
+      <span class="num">04</span>
+      <span class="kicker">Any rider · Intervals.icu</span>
+      <h2>Your U23 Benchmark</h2>
+      <p class="dim" style="margin:0;font-size:13.5px">Bring your own Intervals.icu API key. The page reads a year of power-meter rides in your browser and scores fresh power, durability after 45 kJ/kg, and training dose against modeled U23 bands.</p>
+      <p style="margin:0;font-size:12.5px"><b>Stays local:</b> the key is sent only to Intervals.icu. Nothing is saved on laroda.bike.</p>
+      <span class="cta-link">Open Your Benchmark &rarr;</span>
     </a>
   </div>
 

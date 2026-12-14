@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your WorldTour U23 benchmark · laroda.bike</title>
+<meta name="description" content="Any rider can benchmark a year of Intervals.icu power data against modeled WorldTour U23 norms. The API key stays in the browser.">
+<style>
+@font-face { font-family: 'Anton'; font-weight: 400; font-display: swap; src: url('../assets/fonts/anton-400.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; font-display: swap; src: url('../tdu/fonts/SpaceGrotesk-var.woff2') format('woff2'); }
+:root { --bg:#fff; --fg:#000; --dim:#5e5e5e; --display:'Anton',Impact,'Arial Narrow',sans-serif; --body:'Space Grotesk','Helvetica Neue',Arial,sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+a { color: var(--fg); }
+.topbar { border-bottom: 1px solid var(--fg); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; position: sticky; top: 0; background: #fff; z-index: 2; }
+.topbar .in, .wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)); }
+.topbar .in { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; padding-block: 9px; }
+.topbar .brand { font-weight: 700; text-decoration: none; background: var(--fg); color: var(--bg); padding: 2px 9px; letter-spacing: .16em; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.topbar nav a { text-decoration: none; font-weight: 600; color: var(--dim); border-bottom: 2px solid transparent; }
+.topbar nav a.active, .topbar nav a:hover { color: var(--fg); border-bottom-color: var(--fg); }
+.wrap { padding-block: 36px 72px; }
+.display { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .93; margin: 0; }
+h1.hero { font-size: clamp(46px, 8vw, 96px); margin-top: 10px; }
+.kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.stripes { display: grid; gap: 5px; margin-top: 16px; }
+.stripes i { display: block; background: var(--fg); }
+.stripes i:nth-child(1) { height: 12px; } .stripes i:nth-child(2) { height: 6px; } .stripes i:nth-child(3) { height: 2.5px; }
+.note { color: var(--dim); max-width: 72ch; }
+form { display: grid; gap: 14px; max-width: 640px; margin-top: 28px; }
+label { display: grid; gap: 6px; font-weight: 600; }
+input[type="password"] { font: inherit; padding: 10px 12px; border: 2px solid var(--fg); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+button { font: inherit; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: var(--fg); color: var(--bg); border: 0; padding: 12px 16px; width: fit-content; cursor: pointer; }
+button:disabled { opacity: .45; }
+#status { min-height: 1.4em; }
+.kpis { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 28px; }
+.kpis li { display: flex; gap: 12px; min-width: 180px; border-bottom: 1px dashed var(--fg); padding: 7px 0; }
+.kpis span:first-child { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.kpis span:last-child { margin-left: auto; font-weight: 700; }
+svg { width: 100%; height: auto; border: 2px solid var(--fg); margin-top: 22px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; }
+.legend i { display: inline-block; width: 14px; height: 4px; margin-right: 6px; }
+#report h2 { font-size: clamp(36px, 6vw, 72px); margin: 8px 0 12px; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a href="../wt-intel/" class="brand">LARODA.BIKE · WT INTEL</a>
+  <nav><a href="../wt-intel/">Executive Hub</a><a href="../u23-outliers/">01 · U23 Outliers</a><a href="../kj-durability/">02 · kJ Durability</a><a href="../media-alpha/">03 · Media &amp; Breakaway</a><a href="../outlier/" class="active">04 · Your benchmark</a></nav>
+</div></div>
+<main class="wrap">
+  <p class="kicker">WorldTour U23 reference · any Intervals.icu athlete</p>
+  <h1 class="display hero">See your durability<br>against U23 norms.</h1>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="note">Paste the API key from Intervals.icu → Settings → Developer. This page reads twelve months of your rides in your browser, using the same benchmark math as the Outlier portal. The key is sent only to intervals.icu. laroda.bike does not store it, and the report is not added to a scouting list.</p>
+  <form id="connect">
+    <label>Intervals.icu API key
+      <input name="api_key" type="password" required autocomplete="off" spellcheck="false">
+    </label>
+    <label class="check"><input name="consent" type="checkbox" required> I understand this reads my activity, wellness, and profile data from Intervals.icu to build a benchmark in this browser.</label>
+    <button type="submit">Build my benchmark</button>
+    <p id="status" class="note" role="status"></p>
+  </form>
+  <section id="report" hidden></section>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js"></script>
+<script src="benchmark.js"></script>
+</body>
+</html>
