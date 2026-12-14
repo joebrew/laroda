@@ -1,0 +1,6 @@
+*.mp4
+osm.json
+*.log
+*.out
+pipeline.status
+run.pid

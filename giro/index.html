@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 1 · Nessebar to Burgas</title>
+<style>
+@font-face { font-family: "Anton"; font-weight: 400; src: url(fonts/Anton-400.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url(fonts/SpaceGrotesk-var.woff2) format("woff2"); }
+:root {
+  --fg: #000; --dim: #5e5e5e; --line: #ececec;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #fff; color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.45;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 96px; }
+.run { display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.stripes { display: flex; gap: 4px; margin: 14px 0 24px; }
+.stripes i { display: block; height: 4px; width: 32px; background: #0e6b56; }
+.stripes i:nth-child(2) { background: #5ea84f; }
+.stripes i:nth-child(3) { background: #ebb11d; }
+.stripes i:nth-child(4) { background: #e25822; }
+.stripes i:nth-child(5) { background: #9e1828; }
+.kicker { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
+h1 { font-family: var(--display); font-size: clamp(44px, 7vw, 84px); line-height: 0.96; letter-spacing: 0.01em; text-transform: uppercase; margin: 0; }
+h2 { font-family: var(--display); font-size: 30px; letter-spacing: 0.02em; text-transform: uppercase; margin: 44px 0 10px; }
+h3 { font-size: 18px; margin: 22px 0 8px; }
+.sub { font-size: 22px; color: var(--dim); margin: 10px 0 24px; }
+.counts { list-style: none; padding: 18px 0; margin: 0 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.counts b { display: block; font-family: var(--display); font-size: 32px; font-weight: 400; line-height: 1.05; }
+.counts span { font-size: 13px; color: var(--dim); }
+.bands { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.bands li { border-top: 2px solid var(--fg); padding-top: 8px; }
+.bands b { display: block; font-family: var(--display); font-size: 26px; font-weight: 400; }
+.when { font-size: 15px; color: var(--dim); margin: 0 0 14px; }
+.lede { font-size: 18px; max-width: 780px; margin: 0 0 36px; }
+.note { font-size: 14px; color: var(--dim); margin: 0 0 14px; max-width: 70ch; }
+iframe { width: 100%; border: 1px solid var(--line); display: block; height: 760px; }
+iframe.film { height: auto; aspect-ratio: 16/9; background: #000; }
+video { width: 100%; background: #000; display: block; }
+img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+.open { font-size: 14px; margin: 8px 0 0; }
+.open a { color: #000; }
+.wait { padding: 28px; background: #f6f6f6; color: var(--dim); font-size: 15px; }
+ul.plain { padding-left: 18px; }
+@media (max-width: 700px) {
+  .counts, .bands { grid-template-columns: 1fr 1fr; }
+  iframe { height: 600px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="run"><span>Friday 8 May 2026 · UCI WorldTour · Bulgaria</span><b>laroda.bike</b></div>
+  <div class="stripes"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="kicker">Course recon</p>
+  <h1>Stage 1 · Nessebar to Burgas</h1>
+  <p class="sub">Nessebar to Burgas</p>
+  <ul class="counts">
+    <li><b>146.8 km</b><span>Course distance</span></li>
+    <li><b>855 m</b><span>Climbed</span></li>
+    <li><b>0.2 km</b><span>At 6% or steeper</span></li>
+    <li><b>4</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Start: 1st Street, Fregata, Nessebar<br>Finish: Demokratsiya Boulevard, Burgas</p>
+  <p class="lede">The Giro opened on the Black Sea, from Nessebar to Burgas. The road is flat. South of Burgas the race rides a 22.1 km circuit through Sozopol and Cape Agalina twice. Cape Agalina is fourth category, 1.2 km at 2.6%, and it is the only categorised climb. On the way back, road II-99 rises 1.4 km at 3.5%, and that rise is not categorised. The intermediate sprint, with time bonuses of 6, 4 and 2 seconds, is at 114.7 km on the second lap. The finish on Demokratsiya Boulevard rises 1.2 km at 1.6% to about 27 m. Paul Magnier won the sprint. The Sozopol circuit, both laps, is about 6.1 m wide. II-99 is about 13.4 m. The last kilometre is 8.1 m.</p>
+
+  <h2>Recon film</h2>
+  <p class="note">Half-speed Street View recon with live sealed road width anchored to the road edges, elevation profile, gradients, and wind.</p>
+  <iframe class="film" src="https://www.youtube.com/embed/z9L1KHNRjwg" title="Stage 1 · Nessebar to Burgas recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+  <h2>Elevation and sealed road width</h2>
+  <p class="note">Elevation profile coloured by sealed road width across five categories: deep green (≥ 10 m), green (8–10 m), gold (6.5–8 m), orange (5–6.5 m), and crimson (< 5 m). Kilometres to go run from start on the left to finish on the right.</p>
+  <img src="elevation_width.png" alt="Elevation and sealed road width, Stage 1 · Nessebar to Burgas">
+  
+  <h2>Sealed width</h2>
+  <p class="note">Distance along the published track. A stretch keeps one measured width where the photo showed both road edges. Elsewhere the width is the mapped carriageway.</p>
+  <ul class="bands"><li><b>26.9 km</b> 10 m or wider</li><li><b>69.7 km</b> 8–10 m</li><li><b>17.2 km</b> 6.5–8 m</li><li><b>33.0 km</b> 5–6.5 m</li></ul>
+  <p class="note">100% of the distance carries a Street View measurement. The rest is the mapped carriageway, where the photo did not show both edges.</p>
+  <p>The last kilometre measures a median 8.1 m on бул. Демокрация.</p>
+  
+
+  <h2>Interactive course map</h2>
+  <p class="note">Colour is sealed road width. Hover the route or the elevation profile at the bottom to inspect street photos and road width along the course.</p>
+  <iframe src="stage1.html" title="Stage 1 · Nessebar to Burgas interactive map"></iframe>
+  <p class="open"><a href="stage1.html">Open the full-screen map</a></p>
+  <p class="note">The track is the published 147 km parcours. Climbing is the rise on that track. Wind on the film is the forecast at the time the page was built, not the wind on 8 May.</p>
+</main>
+</body>
+</html>
