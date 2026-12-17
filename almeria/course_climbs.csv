@@ -1,0 +1,6 @@
+pass,name,road,start_m,end_m,length_m,gain_m,avg_pct,max_grade_pct,start_ele,end_ele
+1,Climb,,35300.0,43120.0,7820,266,3.4,,70,336
+1,Alto de Celín / Dalías,,43720.0,48260.0,4540,208,4.6,,321,530
+1,Alto de Río Chico,,85300.0,87740.0,2440,121,5.0,,27,148
+1,Alto de Berja,,97760.0,100480.0,2720,124,4.5,,246,370
+1,Climb,,139820.0,141000.0,1180,64,5.4,,14,78

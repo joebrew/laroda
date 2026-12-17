@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clásica de Almería</title>
+<style>
+@font-face { font-family: "Anton"; font-weight: 400; src: url(fonts/Anton-400.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url(fonts/SpaceGrotesk-var.woff2) format("woff2"); }
+:root {
+  --fg: #000; --dim: #5e5e5e; --line: #ececec;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #fff; color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 80px; }
+.display, h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+h1 { font-size: clamp(56px, 10vw, 108px); line-height: .88; margin: 8px 0 0; }
+h2 { font-size: clamp(36px, 6vw, 64px); line-height: .92; margin: 0; }
+h2.finish { margin-bottom: 18px; }
+h3 { font-size: 22px; margin: 28px 0 8px; }
+.kicker { letter-spacing: .22em; text-transform: uppercase; color: var(--dim); font-size: 13px; margin: 18px 0 8px; }
+.run { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--dim); padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.run b { color: var(--fg); font-weight: 700; letter-spacing: .16em; }
+.stripes { display: grid; gap: 5px; margin: 18px 0 8px; }
+.stripes i { display: block; background: var(--fg); }
+.stripes i:nth-child(1) { height: 10px; }
+.stripes i:nth-child(2) { height: 5px; }
+.stripes i:nth-child(3) { height: 2px; }
+.to { letter-spacing: .34em; text-transform: uppercase; color: var(--dim); margin: 8px 0; font-size: 13px; }
+.lede { font-size: 18px; max-width: 68ch; }
+.note, .when, .foot { color: var(--dim); font-size: 14px; max-width: 70ch; }
+.when { margin-top: 0; }
+ul.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; margin: 8px 0 16px; padding: 0; }
+ul.counts li { border-top: 2px solid var(--fg); padding-top: 8px; }
+ul.counts b { display: block; font-family: var(--display); font-size: 28px; font-weight: 400; text-transform: uppercase; line-height: 1; }
+ul.counts span { display: block; color: var(--dim); font-size: 13px; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 28px; }
+th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 8px; border-bottom: 1.5px solid var(--fg); }
+td { padding: 8px; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; }
+a { color: inherit; }
+.stage { padding-top: 18px; margin-top: 36px; }
+img, iframe { width: 100%; background: #111; border: 0; }
+img { background: #fff; }
+iframe { height: 640px; }
+iframe.film { height: auto; aspect-ratio: 16 / 9; background: #000; }
+.open { margin: 8px 0 0; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.foot { margin-top: 36px; }
+@media (max-width: 720px) {
+  ul.counts { grid-template-columns: 1fr 1fr; }
+  iframe { height: 480px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="run"><span>15 February 2026 · Almería, Spain</span><b>Clásica de Almería</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <h1>Clásica de<br>Almería</h1>
+  <p class="lede">The men’s race, 193.6 km, 1,897 m of climbing. A half-speed recon film, the elevation beside the sealed width of the road, and a map you can hover for the street photo. The 2027 race is scheduled for 14 February (Vícar to Roquetas de Mar); its detailed itinerary had not been published on 17 December 2026, so this page uses the official 2026 course.</p>
+  
+<section class="stage" id="race">
+  <div class="run"><span>Sunday 15 February 2026 · Men’s race · 1.Pro</span><b>UCI ProSeries 1.Pro</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Almería · men’s race</p>
+  <h2>Puebla de Vícar</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Roquetas de Mar</h2>
+  <ul class="counts">
+    <li><b>193.6 km</b><span>Published track</span></li>
+    <li><b>1,897 m</b><span>Climbed</span></li>
+    <li><b>4.4 km</b><span>At 6% or steeper</span></li>
+    <li><b>74</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Start: Km 0, A-1050 toward Roquetas de Mar (4.2 km neutral from Ayuntamiento de Vícar)<br>Finish: Avenida Rey Juan Carlos I, Roquetas de Mar</p>
+  <p class="lede">The sprinters’ classic on the Poniente Almeriense coast. From km 0 on the A-1050 outside Puebla de Vícar, the route swings across Las Marinas and Las Norias de Daza into the Sierra de Gádor foothills over the Alto de Celín (2nd cat.), Alto de Río Chico (3rd cat.), and Alto de Berja (3rd cat.), drops to Adra, and returns east along the coast through Balanegra, Balerma, and Almerimar (4th cat.) to two finishing circuits ending on the 500 m straight of Avenida Rey Juan Carlos I in Roquetas de Mar. The 40th edition is scheduled for 14 February 2027 (also Vícar to Roquetas de Mar), but its detailed roadbook had not been published on 17 December 2026, so this page uses the official 2026 itinerary.</p>
+  <h3>Recon film</h3>
+  <iframe class="film" src="https://www.youtube.com/embed/5DNUcxc4bsg" title="Puebla de Vícar to Roquetas de Mar recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Elevation profile coloured by sealed road width across five categories: deep green (≥ 10 m), green (8–10 m), gold (6.5–8 m), orange (5–6.5 m), and crimson (< 5 m). The axis is kilometres to go, with the start on the left and the finish on the right.</p>
+  <img src="elevation_width.png" alt="Elevation and sealed road width, Puebla de Vícar to Roquetas de Mar">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black. Official Street View covers the whole course.</p>
+  <iframe src="almeria.html" title="Puebla de Vícar to Roquetas de Mar sealed road width"></iframe><p class="open"><a href="almeria.html">Open the full-screen map</a></p>
+</section>
+
+  <p class="foot">Sealed width is the full carriageway, lanes and sealed shoulders, measured from official Google Street View. One value is kept for each stretch of the same road. A stretch changes when the road turns or the seal changes. Where the photo did not show both edges, or Google has not driven that point, the mapped carriageway is used and the hover says there is no Street View. A user photosphere is not used. Wind on the film is the wind on 17 December 2026, when the course was drawn, not a forecast for race day. Where Google has no photo for more than 100 m, the film shows a plain card that says so. The track starts at km 0 on the A-1050 outside Puebla de Vícar, after the 4.2 km neutral from Ayuntamiento de Vícar, and follows every road and roundabout in the official 2026 itinerary to Avenida Rey Juan Carlos I in Roquetas de Mar.</p>
+</main>
+</body>
+</html>
