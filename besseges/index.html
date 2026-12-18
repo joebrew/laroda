@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étoile de Bessèges 2027</title>
+<style>
+@font-face { font-family: "Anton"; font-weight: 400; src: url(fonts/Anton-400.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url(fonts/SpaceGrotesk-var.woff2) format("woff2"); }
+:root {
+  --fg: #000; --dim: #5e5e5e; --line: #ececec;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #fff; color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 80px; }
+.display, h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+h1 { font-size: clamp(56px, 10vw, 108px); line-height: .88; margin: 8px 0 0; }
+h2 { font-size: clamp(36px, 6vw, 64px); line-height: .92; margin: 0; }
+h2.finish { margin-bottom: 18px; }
+h3 { font-size: 22px; margin: 28px 0 8px; }
+.kicker { letter-spacing: .22em; text-transform: uppercase; color: var(--dim); font-size: 13px; margin: 18px 0 8px; }
+.run { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--dim); padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.run b { color: var(--fg); font-weight: 700; letter-spacing: .16em; }
+.stripes { display: grid; gap: 5px; margin: 18px 0 8px; }
+.stripes i { display: block; background: var(--fg); }
+.stripes i:nth-child(1) { height: 10px; }
+.stripes i:nth-child(2) { height: 5px; }
+.stripes i:nth-child(3) { height: 2px; }
+.to { letter-spacing: .34em; text-transform: uppercase; color: var(--dim); margin: 8px 0; font-size: 13px; }
+.lede { font-size: 18px; max-width: 68ch; }
+.note, .when, .foot { color: var(--dim); font-size: 14px; max-width: 70ch; }
+.when { margin-top: 0; }
+ul.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; margin: 8px 0 16px; padding: 0; }
+ul.counts li { border-top: 2px solid var(--fg); padding-top: 8px; }
+ul.counts b { display: block; font-family: var(--display); font-size: 28px; font-weight: 400; text-transform: uppercase; line-height: 1; }
+ul.counts span { display: block; color: var(--dim); font-size: 13px; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 28px; }
+th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 8px; border-bottom: 1.5px solid var(--fg); }
+td { padding: 8px; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; }
+a { color: inherit; }
+.stage { padding-top: 18px; margin-top: 36px; }
+img, iframe { width: 100%; background: #111; border: 0; }
+img { background: #fff; }
+iframe { height: 640px; }
+iframe.film { height: auto; aspect-ratio: 16 / 9; background: #000; }
+.open { margin: 8px 0 0; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.foot { margin-top: 36px; }
+@media (max-width: 720px) {
+  ul.counts { grid-template-columns: 1fr 1fr; }
+  iframe { height: 480px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="run"><span>3–7 February 2027 · Gard, France</span><b>Étoile de Bessèges 2027</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <h1>Étoile de<br>Bessèges</h1>
+  <p class="lede">Five stages across the Gard, 641.9 km, 7,116 m of climbing. Four road stages and the closing time trial up L’Ermitage in Alès. Each stage has a half-speed recon film, the elevation beside the sealed width of the road, and a map you can hover for the street photo.</p>
+  <nav class="nav">
+    <a href="#stage-1">Stage 1</a>
+    <a href="#stage-2">Stage 2</a>
+    <a href="#stage-3">Stage 3</a>
+    <a href="#stage-4">Stage 4</a>
+    <a href="#stage-5">Stage 5</a>
+  </nav>
+  <table>
+    <thead><tr><th class="n">Stage</th><th>Date</th><th>Course</th><th class="n">Km</th><th class="n">Climb m</th><th class="n">Km at 6%+</th><th class="n">Corners</th></tr></thead>
+    <tbody><tr><td class="n"><a href="#stage-1">1</a></td><td>Wednesday 3 February</td><td><a href="#stage-1">Bellegarde – Bellegarde</a></td><td class="n">150.0</td><td class="n">710</td><td class="n">1.4</td><td class="n">4</td></tr><tr><td class="n"><a href="#stage-2">2</a></td><td>Thursday 4 February</td><td><a href="#stage-2">Saint-Gilles – Nîmes</a></td><td class="n">155.1</td><td class="n">1,316</td><td class="n">1.5</td><td class="n">13</td></tr><tr><td class="n"><a href="#stage-3">3</a></td><td>Friday 5 February</td><td><a href="#stage-3">Bessèges – Bessèges</a></td><td class="n">162.2</td><td class="n">2,517</td><td class="n">8.7</td><td class="n">17</td></tr><tr><td class="n"><a href="#stage-4">4</a></td><td>Saturday 6 February</td><td><a href="#stage-4">Laudun-l’Ardoise – Mont Bouquet</a></td><td class="n">164.3</td><td class="n">2,387</td><td class="n">7.9</td><td class="n">62</td></tr><tr><td class="n"><a href="#stage-5">5</a></td><td>Sunday 7 February</td><td><a href="#stage-5">Alès – Site de l’Ermitage</a></td><td class="n">10.2</td><td class="n">186</td><td class="n">1.0</td><td class="n">8</td></tr></tbody>
+  </table>
+  
+<section class="stage" id="stage-1">
+  <div class="run"><span>Wednesday 3 February 2027 · Grand Prix de Bellegarde en Costières</span><b>Stage 1</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 1 · UCI Europe Tour 2.1 · Gard</p>
+  <h2>Bellegarde</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Bellegarde</h2>
+  <ul class="counts">
+    <li><b>150.0 km</b><span>Published track</span></li>
+    <li><b>710 m</b><span>Climbed</span></li>
+    <li><b>1.4 km</b><span>At 6% or steeper</span></li>
+    <li><b>4</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Start: Km 0, Carrefour Chemin de l’Herbe Molle (D38), Bellegarde (3.1 km neutral from Rue de Beaucaire)<br>Finish: Avenue des Lacs, Bellegarde</p>
+  <p class="lede">Opening stage in the Costières plains around Bellegarde. Mostly flat and exposed to Mistral crosswinds, with two climbs of the third-category Côte de la Méditerranée before the traditional punchy uphill drag to the finish on Avenue des Lacs.</p>
+  <h3>Recon film</h3>
+  <iframe class="film" src="https://www.youtube.com/embed/bEAWetW0U7M" title="Stage 1 · Bellegarde to Bellegarde recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Elevation profile coloured by sealed road width across five categories: deep green (≥ 10 m), green (8–10 m), gold (6.5–8 m), orange (5–6.5 m), and crimson (< 5 m). The axis is kilometres to go, with the start on the left and the finish on the right.</p>
+  <img src="stage1/elevation_width.png" alt="Elevation and sealed road width, Stage 1 · Bellegarde to Bellegarde">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black. Official Street View covers the whole course.</p>
+  <iframe src="stage1.html" title="Stage 1 · Bellegarde to Bellegarde sealed road width"></iframe><p class="open"><a href="stage1.html">Open the full-screen map</a></p>
+</section>
+
+<section class="stage" id="stage-2">
+  <div class="run"><span>Thursday 4 February 2027 · Grand Prix de Nîmes Métropole</span><b>Stage 2</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 2 · UCI Europe Tour 2.1 · Gard</p>
+  <h2>Saint-Gilles</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Nîmes</h2>
+  <ul class="counts">
+    <li><b>155.1 km</b><span>Published track</span></li>
+    <li><b>1,316 m</b><span>Climbed</span></li>
+    <li><b>1.5 km</b><span>At 6% or steeper</span></li>
+    <li><b>13</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Start: Km 0, Route de Nîmes (D42), exit of Saint-Gilles (2.0 km neutral from Avenue Émile Cazelles)<br>Finish: Boulevard Victor Hugo, Nîmes</p>
+  <p class="lede">From Saint-Gilles through the garrigue hills west of Nîmes, climbing the Côte de Clarensac and two passes of the Côte de Montagnac before a fast run-in to a bunch sprint on Boulevard Victor Hugo in central Nîmes. The organiser roadbook lists 158.0 km; the published GPX measures 155.1 km from km 0.</p>
+  <h3>Recon film</h3>
+  <iframe class="film" src="https://www.youtube.com/embed/wGShufxeqqg" title="Stage 2 · Saint-Gilles to Nîmes recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Elevation profile coloured by sealed road width across five categories: deep green (≥ 10 m), green (8–10 m), gold (6.5–8 m), orange (5–6.5 m), and crimson (< 5 m). The axis is kilometres to go, with the start on the left and the finish on the right.</p>
+  <img src="stage2/elevation_width.png" alt="Elevation and sealed road width, Stage 2 · Saint-Gilles to Nîmes">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black. Official Street View covers 96% of this course. Elsewhere the width is the mapped carriageway.</p>
+  <iframe src="stage2.html" title="Stage 2 · Saint-Gilles to Nîmes sealed road width"></iframe><p class="open"><a href="stage2.html">Open the full-screen map</a></p>
+</section>
+
+<section class="stage" id="stage-3">
+  <div class="run"><span>Friday 5 February 2027 · Grand Prix de Bessèges · Souvenir Raymond Poulidor</span><b>Stage 3</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 3 · UCI Europe Tour 2.1 · Gard</p>
+  <h2>Bessèges</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Bessèges</h2>
+  <ul class="counts">
+    <li><b>162.2 km</b><span>Published track</span></li>
+    <li><b>2,517 m</b><span>Climbed</span></li>
+    <li><b>8.7 km</b><span>At 6% or steeper</span></li>
+    <li><b>17</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Start: Km 0, Gagnières (D130) (8.7 km neutral from Place de la Mairie, Bessèges)<br>Finish: Avenue Alphonse Peyric, Bessèges</p>
+  <p class="lede">The hilly Cévennes circuit around Bessèges. After an opening loop over the Côte de Méjannes-le-Clap, the race enters two hard finishing circuits combining the first-category Col de Trélis and three ascents of the Col des Brousses, with the final crest 11.8 km from Avenue Alphonse Peyric.</p>
+  <h3>Recon film</h3>
+  <iframe class="film" src="https://www.youtube.com/embed/5LpNfEJiomk" title="Stage 3 · Bessèges to Bessèges recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Elevation profile coloured by sealed road width across five categories: deep green (≥ 10 m), green (8–10 m), gold (6.5–8 m), orange (5–6.5 m), and crimson (< 5 m). The axis is kilometres to go, with the start on the left and the finish on the right.</p>
+  <img src="stage3/elevation_width.png" alt="Elevation and sealed road width, Stage 3 · Bessèges to Bessèges">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black. Official Street View covers 96% of this course. Elsewhere the width is the mapped carriageway.</p>
+  <iframe src="stage3.html" title="Stage 3 · Bessèges to Bessèges sealed road width"></iframe><p class="open"><a href="stage3.html">Open the full-screen map</a></p>
+</section>
+
+<section class="stage" id="stage-4">
+  <div class="run"><span>Saturday 6 February 2027 · Grand Prix Conseil Départemental du Gard</span><b>Stage 4</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 4 · UCI Europe Tour 2.1 · Gard</p>
+  <h2>Laudun-l’Ardoise</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Mont Bouquet</h2>
+  <ul class="counts">
+    <li><b>164.3 km</b><span>Published track</span></li>
+    <li><b>2,387 m</b><span>Climbed</span></li>
+    <li><b>7.9 km</b><span>At 6% or steeper</span></li>
+    <li><b>62</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Start: Km 0, Route de Saint-Laurent-les-Arbres (4.9 km neutral from Gymnase Pierre de Coubertin)<br>Finish: Sommet du Mont Bouquet</p>
+  <p class="lede">The queen stage from the Rhône valley at Laudun-l’Ardoise across the Pays d’Uzès and the Côte de Saint-Siffret to the summit finish on Mont Bouquet, a steep, narrow first-category climb above Brouzet-lès-Alès.</p>
+  <h3>Recon film</h3>
+  <iframe class="film" src="https://www.youtube.com/embed/4Y50Y6NImII" title="Stage 4 · Laudun-l’Ardoise to Mont Bouquet recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Elevation profile coloured by sealed road width across five categories: deep green (≥ 10 m), green (8–10 m), gold (6.5–8 m), orange (5–6.5 m), and crimson (< 5 m). The axis is kilometres to go, with the start on the left and the finish on the right.</p>
+  <img src="stage4/elevation_width.png" alt="Elevation and sealed road width, Stage 4 · Laudun-l’Ardoise to Mont Bouquet">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black. Official Street View covers 86% of this course. Elsewhere the width is the mapped carriageway.</p>
+  <iframe src="stage4.html" title="Stage 4 · Laudun-l’Ardoise to Mont Bouquet sealed road width"></iframe><p class="open"><a href="stage4.html">Open the full-screen map</a></p>
+</section>
+
+<section class="stage" id="stage-5">
+  <div class="run"><span>Sunday 7 February 2027 · Grand Prix d’Alès en Cévennes · Individual time trial</span><b>Stage 5</b></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <p class="kicker">Stage 5 · UCI Europe Tour 2.1 · Gard</p>
+  <h2>Alès</h2>
+  <p class="to">to</p>
+  <h2 class="finish">Site de l’Ermitage</h2>
+  <ul class="counts">
+    <li><b>10.2 km</b><span>Published track</span></li>
+    <li><b>186 m</b><span>Climbed</span></li>
+    <li><b>1.0 km</b><span>At 6% or steeper</span></li>
+    <li><b>8</b><span>Corners of 90° or more</span></li>
+  </ul>
+  <p class="when">Start: Place des Martyrs de la Résistance, Alès<br>Finish: Site de l’Ermitage, Alès</p>
+  <p class="lede">The traditional 10.2 km closing individual time trial in Alès. Flat and fast along the Gardon for the opening 7.4 km, then climbing steeply for the final 2.8 km up the Promenade de l’Ermitage to the summit finish.</p>
+  <h3>Recon film</h3>
+  <iframe class="film" src="https://www.youtube.com/embed/XBMrqiN_oMs" title="Stage 5 · Alès to L’Ermitage recon film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <h3>Elevation and sealed width</h3>
+  <p class="note">Elevation profile coloured by sealed road width across five categories: deep green (≥ 10 m), green (8–10 m), gold (6.5–8 m), orange (5–6.5 m), and crimson (< 5 m). The axis is kilometres to go, with the start on the left and the finish on the right.</p>
+  <img src="stage5/elevation_width.png" alt="Elevation and sealed road width, Stage 5 · Alès to L’Ermitage">
+  <h3>Sealed width on the road</h3>
+  <p class="note">Colour is the sealed width. Hover the route for the street photo. Named climbs are outlined in black. Official Street View covers 98% of this course. Elsewhere the width is the mapped carriageway.</p>
+  <iframe src="stage5.html" title="Stage 5 · Alès to L’Ermitage sealed road width"></iframe><p class="open"><a href="stage5.html">Open the full-screen map</a></p>
+</section>
+
+  <p class="foot">Sealed width is the full carriageway, lanes and sealed shoulders, measured from official Google Street View. One value is kept for each stretch of the same road. A stretch changes when the road turns or the seal changes. Where the photo did not show both edges, or Google has not driven that point, the mapped carriageway is used and the hover says there is no Street View. A user photosphere is not used. Wind on the film is the wind on 17 December 2026, when the course was drawn, not a forecast for race day. Where Google has no photo for more than 100 m, the film shows a plain card that says so. Tracks are the official 2027 organiser GPX files from etoiledebesseges.com, trimmed to km 0 (Départ réel) to match the official roadbooks. Distances and climbing are measured on those tracks.</p>
+</main>
+</body>
+</html>

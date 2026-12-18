@@ -1,0 +1,5 @@
+pass,name,road,start_m,end_m,length_m,gain_m,avg_pct,max_grade_pct,start_ele,end_ele
+1,Côte de la Méditerranée,,70860.0,72580.0,1720,58,3.4,,2,60
+1,Côte de la Méditerranée,,109580.0,111280.0,1700,58,3.4,,2,60
+1,Climb,,148280.0,149820.0,1540,54,3.5,,2,56
+1,Finish,,149200.0,149953.5,754,53,7.0,,3,56

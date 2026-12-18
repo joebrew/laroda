@@ -1,0 +1,128 @@
+[
+  {
+    "dist_m": 0.0,
+    "wind_kmh": 13.0,
+    "wind_from": 134,
+    "wind_gust": 26.3,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 600.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 1240.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 1880.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 2480.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 3120.0,
+    "wind_kmh": 13.2,
+    "wind_from": 133,
+    "wind_gust": 23.8,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 3760.0,
+    "wind_kmh": 13.2,
+    "wind_from": 133,
+    "wind_gust": 23.8,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 4400.0,
+    "wind_kmh": 13.2,
+    "wind_from": 133,
+    "wind_gust": 23.8,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 5040.0,
+    "wind_kmh": 13.2,
+    "wind_from": 133,
+    "wind_gust": 23.8,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 5680.0,
+    "wind_kmh": 13.2,
+    "wind_from": 133,
+    "wind_gust": 23.8,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 6280.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 6880.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 7480.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 8120.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 8760.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 9400.0,
+    "wind_kmh": 13.0,
+    "wind_from": 134,
+    "wind_gust": 26.3,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 10040.0,
+    "wind_kmh": 12.7,
+    "wind_from": 135,
+    "wind_gust": 24.5,
+    "time": "2026-12-17T16:15"
+  },
+  {
+    "dist_m": 10238.0,
+    "wind_kmh": 13.5,
+    "wind_from": 136,
+    "wind_gust": 26.3,
+    "time": "2026-12-17T16:15"
+  }
+]

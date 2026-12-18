@@ -1,0 +1,17 @@
+kind,name,start_m,end_m,avg,gain
+climb,Côte de l’Ermitage,6620.0,10238.0,4.13,149.5
+turn,right,138.3,138.3,182.5,
+turn,right,446.6,446.6,26.9,
+turn,left,830.6,830.6,-82.8,
+turn,right,1711.0,1711.0,175.8,
+turn,left,2214.3,2214.3,-90.0,
+turn,left,2358.3,2358.3,-100.4,
+turn,right,2948.8,2948.8,25.2,
+turn,left,4321.1,4321.1,-180.0,
+turn,left,5693.5,5693.5,-25.2,
+turn,left,7385.5,7385.5,-38.1,
+turn,right,8635.0,8635.0,116.2,
+turn,right,8868.5,8868.5,103.4,
+turn,right,9642.5,9642.5,54.3,
+turn,right,9806.0,9806.0,42.1,
+turn,left,10179.8,10179.8,-157.0,
